@@ -25,11 +25,11 @@ main {
 
 /* ---------- Tarjeta de producto ---------- */
 .producto {
+    position: relative;
     display: flex;
     flex-direction: column;
     background-color: #fff;
     border-radius: 4px;
-    overflow: hidden;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     transition: transform 0.2s, box-shadow 0.2s;
 }
@@ -39,11 +39,17 @@ main {
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
 }
 
+/* La tarjeta con burbuja queda encima de las demás */
+.producto:has(.burbuja) {
+    z-index: 2;
+}
+
 .producto img {
     display: block;
     width: 100%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
+    border-radius: 4px 4px 0 0;
     background-color: var(--champagne); /* se ve mientras carga la imagen */
 }
 
@@ -71,6 +77,7 @@ main {
 
 /* Botón de agregar al carrito */
 .btn-carrito {
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -89,6 +96,38 @@ main {
 .btn-carrito:hover {
     background-color: var(--verde-bosque);
     color: var(--marfil);
+}
+
+/* ---------- Burbuja "Agregado al carrito" ---------- */
+.burbuja {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    right: -4px;
+    padding: 0.4rem 0.7rem;
+    background-color: var(--verde-bosque);
+    color: var(--marfil);
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    white-space: nowrap;
+    pointer-events: none;
+    animation: aparecer-burbuja 1.8s ease forwards;
+}
+
+/* Piquito de la burbuja apuntando al botón */
+.burbuja::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    right: 10px;
+    border: 6px solid transparent;
+    border-top-color: var(--verde-bosque);
+}
+
+@keyframes aparecer-burbuja {
+    0%       { opacity: 0; transform: translateY(4px); }
+    15%, 80% { opacity: 1; transform: translateY(0); }
+    100%     { opacity: 0; transform: translateY(0); }
 }
 
 /* ==========================================
