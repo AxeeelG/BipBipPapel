@@ -1,0 +1,168 @@
+main {
+    padding: 2.5rem var(--margen-lateral) 3.5rem;
+}
+
+/* ---------- Título ---------- */
+.productos-titulo {
+    margin-bottom: 2rem;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 400;
+}
+
+/* ---------- Cuadrícula de productos ---------- */
+.catalogo {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.25rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.25rem;
+    background-color: #f1eadf;
+    border-radius: 8px;
+}
+
+/* ---------- Tarjeta de producto ---------- */
+.producto {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.producto:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* La tarjeta con burbuja queda encima de las demás */
+.producto:has(.burbuja) {
+    z-index: 2;
+}
+
+.producto img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 4px 4px 0 0;
+    background-color: var(--champagne); /* se ve mientras carga la imagen */
+}
+
+.producto-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+    padding: 0.75rem;
+}
+
+.producto-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.3;
+    margin-bottom: 0.25rem;
+}
+
+.precio {
+    font-size: 10px;
+    color: #6b6b66;
+}
+
+/* Botón de agregar al carrito */
+.btn-carrito {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    background-color: var(--champagne);
+    color: var(--verde-bosque);
+    border: none;
+    border-radius: 50%;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-carrito:hover {
+    background-color: var(--verde-bosque);
+    color: var(--marfil);
+}
+
+/* ---------- Burbuja "Agregado al carrito" ---------- */
+.burbuja {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    right: -4px;
+    padding: 0.4rem 0.7rem;
+    background-color: var(--verde-bosque);
+    color: var(--marfil);
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    white-space: nowrap;
+    pointer-events: none;
+    animation: aparecer-burbuja 1.8s ease forwards;
+}
+
+/* Piquito de la burbuja apuntando al botón */
+.burbuja::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    right: 10px;
+    border: 6px solid transparent;
+    border-top-color: var(--verde-bosque);
+}
+
+@keyframes aparecer-burbuja {
+    0%       { opacity: 0; transform: translateY(4px); }
+    15%, 80% { opacity: 1; transform: translateY(0); }
+    100%     { opacity: 0; transform: translateY(0); }
+}
+
+/* ==========================================
+   RESPONSIVIDAD: Laptop pequeña
+   ========================================== */
+@media (max-width: 1100px) {
+    .catalogo {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* ==========================================
+   RESPONSIVIDAD: Tablet
+   ========================================== */
+@media (max-width: 900px) {
+    .catalogo {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .producto-info h3 {
+        font-size: 12px;
+    }
+}
+
+/* ==========================================
+   RESPONSIVIDAD: Celular
+   ========================================== */
+@media (max-width: 600px) {
+    .productos-titulo {
+        font-size: 24px;
+    }
+
+    .catalogo {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.9rem;
+        padding: 0.9rem;
+    }
+}
