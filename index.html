@@ -193,6 +193,36 @@
                 menu.removeAttribute("open");
             }
         });
+
+        document.querySelectorAll(".carrito").forEach(function (boton) {
+
+        boton.addEventListener("click", function () {
+
+            // Si ya había una burbuja en este botón, la quitamos
+            const anterior = boton.querySelector(".burbuja");
+            if (anterior) {
+                anterior.remove();
+            }
+
+            // Creamos la burbuja nueva
+            const burbuja = document.createElement("span");
+            burbuja.className = "burbuja";
+            burbuja.setAttribute("role", "status");
+            burbuja.textContent = "Agregado al carrito";
+            boton.appendChild(burbuja);
+
+            // La quitamos cuando termina la animación
+            setTimeout(function () {
+                burbuja.remove();
+            }, 1800);
+
+        });
+
+        });
     </script>
+
+<script>
+
+</script>
 </body>
 </html>
