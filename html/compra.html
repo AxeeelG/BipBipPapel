@@ -188,7 +188,7 @@
                 </div>
 
                 <button type="submit" form="formularioEntrega" class="btn-continuar">
-                    Continuar con la compra <i class="ti ti-arrow-right"></i>
+                    Pagar <i class="ti ti-arrow-right"></i>
                 </button>
 
                 <div class="protegida">
@@ -199,7 +199,7 @@
                     </div>
                 </div>
 
-                <a href="#" class="volver"><i class="ti ti-arrow-left"></i> Volver al carrito</a>
+                <a href="../html/carrito.html" class="volver"><i class="ti ti-arrow-left"></i> Volver al carrito</a>
             </aside>
         </div>
     </main>
@@ -245,5 +245,35 @@
             <a href="#"><i class="ti ti-device-desktop"></i> Desktop</a>
         </div>
     </footer>
+
+    <script>
+        const formularioEntrega = document.querySelector("#formularioEntrega");
+        const botonPagar = document.querySelector(".btn-continuar");
+    
+        formularioEntrega.addEventListener("submit", function (e) {
+    
+            // Evita que la página se recargue al enviar el formulario
+            e.preventDefault();
+    
+            // Si ya había una burbuja, la quitamos
+            const anterior = botonPagar.querySelector(".burbuja");
+            if (anterior) {
+                anterior.remove();
+            }
+    
+            // Creamos la burbuja nueva
+            const burbuja = document.createElement("span");
+            burbuja.className = "burbuja";
+            burbuja.setAttribute("role", "status");
+            burbuja.textContent = "Compra lista";
+            botonPagar.appendChild(burbuja);
+    
+            // La quitamos cuando termina la animación
+            setTimeout(function () {
+                burbuja.remove();
+            }, 1800);
+    
+        });
+    </script>
 </body>
 </html>
