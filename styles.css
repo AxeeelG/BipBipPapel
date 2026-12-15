@@ -78,7 +78,16 @@ nav {
 
 #dibujitos {
     display: flex;
+    align-items: center;
     gap: 1rem;
+}
+
+#dibujitos a {
+    display: flex;
+}
+
+#dibujitos a:hover {
+    color: var(--dorado-suave);
 }
 
 #dibujitos svg {
@@ -157,7 +166,7 @@ footer {
 /* ==========================================
    RESPONSIVIDAD: Tablet
    ========================================== */
-   @media (max-width: 900px) {
+@media (max-width: 900px) {
     :root {
         --margen-lateral: 5%;
     }
@@ -219,4 +228,58 @@ footer {
     footer {
         grid-template-columns: repeat(2, 1fr);
     }
+}
+
+/* ---------- Menú desplegable del usuario ---------- */
+.menu-usuario {
+    position: relative;
+}
+
+.menu-usuario summary {
+    display: flex;
+    list-style: none;
+    cursor: pointer;
+}
+
+/* Quita la flechita que trae <details> por defecto */
+.menu-usuario summary::-webkit-details-marker {
+    display: none;
+}
+
+.menu-usuario summary:hover,
+.menu-usuario[open] summary {
+    color: var(--dorado-suave);
+}
+
+.menu-usuario-opciones {
+    position: absolute;
+    top: calc(100% + 0.75rem);
+    right: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    min-width: 200px;
+    padding: 0.4rem 0;
+    background-color: var(--marfil);
+    border: 1px solid var(--beige-arena);
+    border-radius: 6px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.menu-usuario-opciones a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 1rem;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.menu-usuario-opciones a i {
+    font-size: 16px;
+    color: var(--verde-bosque);
+}
+
+.menu-usuario-opciones a:hover {
+    background-color: var(--champagne);
 }
