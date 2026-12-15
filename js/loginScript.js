@@ -74,6 +74,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
         formulario.reset();
 
+        // Espera 1.5 segundos para que se vea la alerta y luego va al inicio
+        setTimeout(function () {
+            window.location.href = "../index.html";
+        }, 1500);
+
     }
 
 
