@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regalo</title>
+
+    <!-- Bootstrap 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+     <!-- CSS -->
+     <link rel="stylesheet" href="../css/regalo.css">
+
+     <!-- Iconos Tabler -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+ 
+</head>
+<body>
+     <header>Envíos a todo México &nbsp;|&nbsp; Compra mínima de $500 MXN</header>
+
+    <nav>
+        <a href="../index.html" id="logo_name">
+            <img src="../assets/img/logotipos/logo_transparente.png" alt="Logo Bip Bip Papel" width="100">
+        </a>
+
+        <ul id="navegacion">
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="../html/productos.html">Tienda</a></li>
+            <li><a href="../html/acercade.html">Nosotros</a></li>
+            <li><a href="../html/contacto.html">Contacto</a></li>
+
+        </ul>
+
+        <div id="dibujitos">
+            <a href="../html/regalo.html" aria-label="Regalos">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-gift"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 9a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1l0 -2" /><path d="M12 8l0 13" /><path d="M19 12v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7" /><path d="M7.5 8a2.5 2.5 0 0 1 0 -5a4.8 8 0 0 1 4.5 5a4.8 8 0 0 1 4.5 -5a2.5 2.5 0 0 1 0 5" /></svg>
+            </a>
+            <details class="menu-usuario">
+                <summary aria-label="Mi cuenta">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-user"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" /><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /></svg>
+                </summary>
+            
+                <div class="menu-usuario-opciones">
+                    <a href="../html/login.html"><i class="ti ti-login"></i> Iniciar sesión</a>
+                    <a href="../html/Administrador.html"><i class="ti ti-settings"></i> Vista de administrador</a>
+                </div>
+            </details>
+            <a href="../html/carrito.html" aria-label="Tu carrito">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-shopping-cart"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M17 17h-11v-14h-2" /><path d="M6 5l14 1l-1 7h-13" /></svg>
+            </a>
+        </div>
+    </nav>
+
+
+    <!-- Crear tu regalo -->
+    
+<main>
+
+    <!-- PRESENTACIÓN: CREA TU REGALO -->
+    <section class="container-fluid py-5">
+        <div class="container">
+            <div class="row align-items-center">
+
+                <div class="col-md-5">
+                    <h1>Crea un regalo único</h1>
+
+                    <p>
+                        Selecciona productos, elige el color de tu caja y agrega
+                        un mensaje grabado para hacerlo aún más especial.
+                    </p>
+                </div>
+               
+                        <!-- Imagen decorativa -->
+                    <div class="col-md-7">
+                        <img src="../assets/img/cajasderegalos/Caja regalo banner.png"
+                            alt="Regalo elegante Bip Bip Papel"
+                            class="img-fluid img-regalo-banner">
+                    </div>
+
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- INDICADOR DE LOS TRES PASOS -->
+    <section class="container-fluid py-4 bg-light">
+        <div class="container">
+            <div class="row text-center align-items-center">
+
+                <div class="col-md-4 mb-2">
+                    <span class="badge rounded-circle bg-success p-3">1</span>
+                    <strong class="ms-2">Tus productos</strong>
+                </div>
+
+                <div class="col-md-4 mb-2">
+                    <span class="badge rounded-circle bg-success p-3">2</span>
+                    <strong class="ms-2">Escoge tu caja</strong>
+                </div>
+
+                <div class="col-md-4 mb-2">
+                    <span class="badge rounded-circle bg-success p-3">3</span>
+                    <strong class="ms-2">Personaliza tu regalo</strong>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <section class="container-fluid py-4">
+
+        <div class="row g-3 align-items-stretch">
+
+
+            <!-- PASO 1: PRODUCTOS SELECCIONADOS -->
+            <div class="col-lg-4" id="seleccion-productos">
+
+                <div class="card h-100 p-3 rounded-4">
+
+                    <h2 class="h5 fw-bold text-success">
+                        1. Tus productos
+                    </h2>
+
+                    <p class="small text-muted">
+                        Aquí se muestran los productos que seleccionaste
+                        en la página de productos.
+                    </p>
+
+
+                    <!-- PRODUCTOS QUE SE AGREGARON AL REGALO -->
+                    <div id="lista-productos">
+
+
+                        <!-- PRODUCTO 1 -->
+                        <div class="row align-items-center border-bottom py-3">
+
+                            <div class="col-4 col-md-3">
+                                <img src="../assets/img/acercade/regalo.png"
+                                     alt="Libreta ilustrada"
+                                     width="100"
+                                     height="90"
+                                     class="img-fluid rounded object-fit-contain">
+                            </div>
+
+                            <div class="col-8 col-md-9">
+
+                                <div class="row align-items-center">
+
+                                    <div class="col-12 col-md-6">
+                                        <h3 class="h6 mb-1">
+                                            Libreta ilustrada
+                                        </h3>
+
+                                        <strong class="text-success">
+                                            $120 MXN
+                                        </strong>
+                                    </div>
+
+                                    <div class="col-12 col-md-6 mt-2 mt-md-0">
+
+                                        <div class="input-group input-group-sm">
+                                            <button type="button"
+                                                class="btn btn-outline-success">
+                                                −
+                                            </button>
+
+                                            <input type="text"
+                                                class="form-control text-center"
+                                                value="1"
+                                                aria-label="Cantidad de libretas">
+
+                                            <button type="button"
+                                                class="btn btn-success">
+                                                +
+                                            </button>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- PRODUCTO 2 -->
+                        <div class="row align-items-center border-bottom py-3">
+
+                            <div class="col-4 col-md-3">
+                                <img src="../assets/img/acercade/regalo.png"
+                                     alt="Pluma de gel"
+                                     width="100"
+                                     height="90"
+                                     class="img-fluid rounded object-fit-contain">
+                            </div>
+
+                            <div class="col-8 col-md-9">
+
+                                <div class="row align-items-center">
+
+                                    <div class="col-12 col-md-6">
+                                        <h3 class="h6 mb-1">
+                                            Pluma de gel
+                                        </h3>
+
+                                        <strong class="text-success">
+                                            $45 MXN
+                                        </strong>
+                                    </div>
+
+                                    <div class="col-12 col-md-6 mt-2 mt-md-0">
+
+                                        <div class="input-group input-group-sm">
+                                            <button type="button"
+                                                class="btn btn-outline-success">
+                                                −
+                                            </button>
+
+                                            <input type="text"
+                                                class="form-control text-center"
+                                                value="1"
+                                                aria-label="Cantidad de plumas">
+
+                                            <button type="button"
+                                                class="btn btn-success">
+                                                +
+                                            </button>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- PRODUCTO 3 -->
+                        <div class="row align-items-center border-bottom py-3">
+
+                            <div class="col-4 col-md-3">
+                                <img src="../assets/img/acercade/regalo.png"
+                                     alt="Stickers Kawaii"
+                                     width="100"
+                                     height="90"
+                                     class="img-fluid rounded object-fit-contain">
+                            </div>
+
+                            <div class="col-8 col-md-9">
+
+                                <div class="row align-items-center">
+
+                                    <div class="col-12 col-md-6">
+                                        <h3 class="h6 mb-1">
+                                            Stickers Kawaii
+                                        </h3>
+
+                                        <strong class="text-success">
+                                            $35 MXN
+                                        </strong>
+                                    </div>
+
+                                    <div class="col-12 col-md-6 mt-2 mt-md-0">
+
+                                        <div class="input-group input-group-sm">
+                                            <button type="button"
+                                                class="btn btn-outline-success">
+                                                −
+                                            </button>
+
+                                            <input type="text"
+                                                class="form-control text-center"
+                                                value="1"
+                                                aria-label="Cantidad de stickers">
+
+                                            <button type="button"
+                                                class="btn btn-success">
+                                                +
+                                            </button>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TOTAL DE LOS PRODUCTOS -->
+                    <div class="d-flex justify-content-between align-items-center mt-4">
+
+                        <strong>Total de productos:</strong>
+
+                        <strong class="text-success fs-5" id="total-productos">
+                            $200 MXN
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PASO 2: SELECCIÓN DE CAJA -->
+            <div class="col-lg-3" id="seleccion-caja">
+
+                <div class="card h-100 p-3 rounded-4">
+
+                    <h2 class="h5 fw-bold text-success">
+                        2. Escoge tu caja
+                    </h2>
+
+                    <p class="small text-muted">
+                        Elige el color y estilo de la caja para tu regalo.
+                    </p>
+
+
+                    <!-- OPCIONES DE CAJAS -->
+                    <div class="row row-cols-2 g-3"
+                        id="opciones-caja">
+
+
+                        <!-- CAJA DORADA -->
+                        <div class="col">
+
+                            <div class="card h-100 text-center p-2 rounded-3 border-success">
+
+                                <img src="../assets/img/cajasderegalos/Caja dorada Bip Bip Papel.png"
+                                    alt="Caja Dorada"
+                                    width="180"
+                                    height="130"
+                                    class="img-fluid rounded object-fit-contain">
+
+                                <div class="card-body p-2">
+
+                                    <h3 class="h6 mb-0">
+                                        Caja Dorada
+                                    </h3>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CAJA ROSA -->
+                        <div class="col">
+
+                            <div class="card h-100 text-center p-2 rounded-3">
+
+                                <img src="../assets/img/cajasderegalos/Caja rosa Bip Bip Papel.png"
+                                    alt="Caja Rosa"
+                                    width="180"
+                                    height="130"
+                                    class="img-fluid rounded object-fit-contain">
+
+                                <div class="card-body p-2">
+
+                                    <h3 class="h6 mb-0">
+                                        Caja Rosa
+                                    </h3>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CAJA VERDE -->
+                        <div class="col">
+
+                            <div class="card h-100 text-center p-2 rounded-3">
+
+                                <img src="../assets/img/cajasderegalos/Cajas verde Bip Bip Papel.png"
+                                    alt="Caja Verde"
+                                    width="180"
+                                    height="130"
+                                    class="img-fluid rounded object-fit-contain">
+
+                                <div class="card-body p-2">
+
+                                    <h3 class="h6 mb-0">
+                                        Caja Verde
+                                    </h3>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CAJA CREMA -->
+                        <div class="col">
+
+                            <div class="card h-100 text-center p-2 rounded-3">
+
+                                <img src="../assets/img/cajasderegalos/Caja crema Bip Bip Papel.png"
+                                    alt="Caja Crema"
+                                    width="180"
+                                    height="130"
+                                    class="img-fluid rounded object-fit-contain">
+
+                                <div class="card-body p-2">
+
+                                    <h3 class="h6 mb-0">
+                                        Caja Crema
+                                    </h3>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PASO 3: PERSONALIZACIÓN DEL REGALO -->
+            <div class="col-lg-5" id="personalizar-regalo">
+
+                <div class="card h-100 p-3">
+
+                    <h2 class="h5 fw-bold text-success">
+                        3. Personaliza tu regalo
+                    </h2>
+
+                    <p class="small text-muted">
+                        Revisa tu selección, escribe un mensaje y finaliza.
+                    </p>
+
+
+                    <!-- IMAGEN Y RESUMEN DEL REGALO -->
+                    <div class="row g-3" id="vista-regalo">
+
+
+                        <!-- IMAGEN DEL REGALO -->
+                        <div class="col-md-7" id="vista-previa">
+
+                            <img src="../assets/img/cajasderegalos/caja regalo set.png"
+                                alt="Vista previa del regalo"
+                                id="imagen-vista-previa"
+                                class="img-fluid w-75 mx-auto d-block rounded object-fit-contain">
+
+                        </div>
+
+
+                        <!-- RESUMEN DE LA COMPRA -->
+                        <div class="col-md-5">
+
+                            <div class="card h-100 p-3"
+                                id="productos-seleccionados">
+
+                                <h3 class="h5 fw-bold text-center mb-3">
+                                    Tu regalo
+                                </h3>
+
+                                <!-- Aquí aparecerán la caja y los productos elegidos -->
+                                <div id="lista-seleccionados">
+                                </div>
+
+                                <hr>
+
+                                <div class="d-flex justify-content-between">
+
+                                    <strong>Total:</strong>
+
+                                    <strong class="text-success"
+                                        id="total-regalo">
+                                        $200 MXN
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- MENSAJE PERSONALIZADO -->
+                    <div id="seccion-mensaje" class="mt-4">
+
+                        <label for="mensaje-regalo"
+                            class="form-label fw-bold">
+
+                            Mensaje del regalo
+
+                        </label>
+
+                        <textarea id="mensaje-regalo"
+                            name="mensaje-regalo"
+                            class="form-control"
+                            rows="3"
+                            maxlength="200"
+                            placeholder="Escribe tu mensaje..."></textarea>
+
+                        <div class="text-end">
+
+                            <small id="contador-mensaje"
+                                class="text-muted">
+
+                                0/200
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- BOTONES -->
+                    <div id="acciones-regalo"
+                        class="d-flex flex-column flex-sm-row gap-2 mt-4">
+
+                        <button type="button"
+                            id="btn-cancelar"
+                            class="btn btn-outline-success flex-fill">
+
+                            Cancelar
+
+                        </button>
+
+
+                        <button type="button"
+                            id="btn-agregar-carrito"
+                            class="btn btn-success flex-fill">
+
+                            Agregar al carrito
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+
+
+     <!-- FOOTER -->
+
+    <footer>
+        <div class="footer-marca">
+            <span class="marca">Bip Bip Papel</span>
+            <div class="redes">
+                <a href="#" aria-label="Instagram"><i class="ti ti-brand-instagram"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="ti ti-brand-linkedin"></i></a>
+                <a href="#" aria-label="Facebook"><i class="ti ti-brand-facebook"></i></a>
+                <a href="#" aria-label="Twitter"><i class="ti ti-brand-twitter"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-columna">
+            <h3>Blog</h3>
+            <a href="#">Empresa</a>
+            <a href="#">Móvil</a>
+            <a href="#">¿Cómo funciona?</a>
+        </div>
+
+        <div class="footer-columna">
+            <h3>Acerca de</h3>
+            <a href="#">Contactos</a>
+            <a href="../html/acercade.html">Sobre nosotros</a>
+            <a href="#">FAQ</a>
+            <a href="../html/acercade.html">Nuestro equipo</a>
+            <a href="#">Términos de servicio</a>
+        </div>
+
+        <div class="footer-columna">
+            <h3>Producto</h3>
+            <a href="#">Condiciones de uso</a>
+            <a href="#">Política de Privacidad</a>
+            <a href="#">Acceso</a>
+        </div>
+
+        <div class="footer-columna">
+            <h3>Download App</h3>
+            <a href="#"><i class="ti ti-brand-google-play"></i> Google Play</a>
+            <a href="#"><i class="ti ti-brand-apple"></i> Apple Store</a>
+            <a href="#"><i class="ti ti-device-desktop"></i> Desktop</a>
+        </div>
+    </footer>
+    <!-- Cierra el menú de usuario al dar clic fuera de él -->
+    <script>
+        document.addEventListener("click", function (e) {
+            const menu = document.querySelector(".menu-usuario");
+            if (menu && !menu.contains(e.target)) {
+                menu.removeAttribute("open");
+            }
+        });
+    </script>
+
+    <script src="../js/regalo.js"></script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+/* ==========================================
+   LOGIN.CSS — Estilos del cuerpo (inicio de sesión)
+   Se carga DESPUÉS de styles.css y reutiliza sus variables
+   ========================================== */
+
+/* ---------- Fondo ----------
+   Si no quieres imagen, borra la línea de background-image
+   y solo quedará el color marfil */
+   main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem var(--margen-lateral);
+    background-color: var(--marfil);
+    background-image:
+        linear-gradient(rgba(247, 243, 235, 0.55), rgba(247, 243, 235, 0.55)),
+        url("../assets/img/fondo_login.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+/* ---------- Contenedor del formulario ---------- */
+.login {
+    width: 100%;
+    max-width: 420px;
+    padding: 2rem 2.25rem;
+    background-color: rgba(247, 243, 235, 0.85);
+    border-radius: 8px;
+}
+
+.login h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+}
+
+.login .saludo {
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    margin-bottom: 1rem;
+}
+
+/* ---------- Botón de Google ---------- */
+.btn-google {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.7rem;
+    background-color: #fff;
+    border: 1px solid var(--beige-arena);
+    border-radius: 4px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--carbon);
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.btn-google i {
+    font-size: 16px;
+}
+
+.btn-google:hover {
+    border-color: var(--dorado-suave);
+}
+
+/* ---------- Separador "o inicia sesión con..." ---------- */
+.separador {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1.25rem 0;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.separador::before,
+.separador::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--carbon);
+    opacity: 0.6;
+}
+
+/* ---------- Campos ---------- */
+.mb-2 {
+    margin-bottom: 1.1rem;
+}
+
+.mb-4 {
+    margin-bottom: 1.1rem;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.45rem;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    background-color: #fff;
+    border: 1px solid var(--beige-arena);
+    border-radius: 4px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--carbon);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control::placeholder {
+    color: #a09d96;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--dorado-suave);
+    box-shadow: 0 0 0 3px rgba(197, 164, 119, 0.2);
+}
+
+/* Contraseña con el ojito a la derecha */
+.campo-password {
+    position: relative;
+}
+
+.campo-password .form-control {
+    padding-right: 2.75rem;
+}
+
+.ver-password {
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    transform: translateY(-50%);
+    display: flex;
+    background: none;
+    border: none;
+    color: var(--carbon);
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* ---------- Acordarme / ¿Olvidaste tu contraseña? ---------- */
+.opciones {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    font-size: 11px;
+}
+
+.opciones label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+}
+
+.opciones input[type="checkbox"] {
+    accent-color: var(--verde-bosque);
+}
+
+.opciones a {
+    color: var(--verde-bosque);
+    font-weight: 500;
+}
+
+.opciones a:hover {
+    color: var(--dorado-suave);
+}
+
+/* ---------- Botón Ingreso ---------- */
+.d-grid {
+    display: grid;
+}
+
+.btn {
+    padding: 0.8rem;
+    background-color: var(--verde-bosque);
+    color: var(--marfil);
+    border: 1px solid var(--verde-bosque);
+    border-radius: 4px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn:hover {
+    background-color: transparent;
+    color: var(--verde-bosque);
+}
+
+/* ---------- Registro ---------- */
+.registro {
+    margin-top: 1.75rem;
+    text-align: center;
+    font-size: 12px;
+}
+
+.registro .crear {
+    color: var(--dorado-suave);
+    margin-left: 0.2rem;
+}
+
+.registro a {
+    font-weight: 500;
+    text-decoration: underline;
+}
+
+.registro a:hover {
+    color: var(--dorado-suave);
+}
+
+/* ---------- Alertas (las crea loginscript.js) ---------- */
+.alert {
+    position: relative;
+    margin-bottom: 1rem;
+    padding: 0.8rem 2.5rem 0.8rem 1rem;
+    border-left: 3px solid;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.alert strong {
+    font-weight: 500;
+}
+
+.alert-success {
+    background-color: #e7ede3;
+    border-color: var(--verde-bosque);
+    color: var(--verde-bosque);
+}
+
+.alert-warning {
+    background-color: #f6ecdc;
+    border-color: var(--dorado-suave);
+    color: #7a5a2c;
+}
+
+/* La X para cerrar la alerta */
+.btn-close {
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0.6;
+}
+
+.btn-close::before {
+    content: "×";
+}
+
+.btn-close:hover {
+    opacity: 1;
+}
+
+/* Animación al cerrar (Bootstrap quita la clase "show") */
+.fade {
+    transition: opacity 0.15s linear;
+}
+
+.fade:not(.show) {
+    opacity: 0;
+}
+
+/* ==========================================
+   RESPONSIVIDAD: Celular
+   ========================================== */
+@media (max-width: 600px) {
+    main {
+        padding: 2rem var(--margen-lateral);
+    }
+
+    .login {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .login h1 {
+        font-size: 32px;
+    }
+
+    .separador {
+        white-space: normal;
+        text-align: center;
+    }
+
+    .opciones {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+    }
+}
