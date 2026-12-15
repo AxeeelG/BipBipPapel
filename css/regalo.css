@@ -1,1013 +1,1077 @@
-
 /* ==========================================
    TIPOGRAFÍAS Y COLORES
    ========================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@400;500&display=swap');
-
-:root {
-    --verde-bosque: #183D30;
-    --champagne: #E8D8C3;
-    --marfil: #F7F3EB;
-    --dorado-suave: #C5A477;
-    --verde-salvia: #A5B09A;
-    --beige-arena: #D8C5AC;
-    --carbon: #292B27;
-
-    --margen-lateral: 8%;
-}
-
-
-/* ==========================================
-   CONFIGURACIÓN GENERAL
-   ========================================== */
-
-*,
-*::before,
-*::after {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    display: flex;
-    flex-direction: column;
-    min-height: 100dvh;
-    background-color: var(--marfil);
-    color: var(--carbon);
-    font-family: 'Inter', sans-serif;
-}
-
-main {
-    flex: 1;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-
-/* ==========================================
-   BARRA SUPERIOR
-   ========================================== */
-
-header {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 0.4rem 1rem;
-    background-color: var(--verde-bosque);
-    color: var(--champagne);
-    font-family: 'Playfair Display', serif;
-    font-size: 11px;
-}
-
-
-/* ==========================================
-   NAVEGACIÓN
-   ========================================== */
-
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.5rem var(--margen-lateral);
-    background-color: var(--champagne);
-    min-height: 70px;
-}
-
-#logo_name img {
-    height: auto;
-}
-
-#navegacion {
-    display: flex;
-    gap: 2.5rem;
-    list-style: none;
-    font-size: 12px;
-}
-
-#navegacion a:hover {
-    color: var(--dorado-suave);
-}
-
-#dibujitos {
-    display: flex;
-    gap: 1rem;
-}
-
-#dibujitos svg {
-    width: 18px;
-    height: 18px;
-    cursor: pointer;
-}
-
-
-/* ==========================================
-   PRESENTACIÓN: CREA UN REGALO ÚNICO
-   ========================================== */
-
-main > section:first-child {
-    background-color: var(--verde-bosque);
-    color: var(--marfil);
-    padding-top: 1.5rem !important;
-    padding-bottom: 1.5rem !important;
-}
-
-main > section:first-child h1 {
-    color: var(--marfil);
-    font-family: 'Playfair Display', serif;
-    font-size: 2.4rem;
-    font-weight: 500;
-    line-height: 1.2;
-    margin-bottom: 0.8rem;
-}
-
-main > section:first-child p {
-    color: var(--marfil);
-    font-size: 1rem;
-    line-height: 1.5;
-}
-
-main > section:first-child img {
-    display: block;
-    width: 75%;
-    max-height: 190px;
-    margin: auto;
-    object-fit: contain;
-}
-
-
-
-/* ==========================================
-   INDICADOR DE LOS TRES PASOS
-   ========================================== */
-
-main > section:nth-child(2) {
-    background-color: var(--champagne) !important;
-    padding-top: 0.8rem !important;
-    padding-bottom: 0.8rem !important;
-}
-
-main > section:nth-child(2) .row {
-    align-items: center;
-}
-
-main > section:nth-child(2) .col-md-4 {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 0 !important;
-}
-
-main > section:nth-child(2) .badge {
-    width: 34px;
-    height: 34px;
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    background-color: var(--verde-bosque) !important;
-    font-size: 0.9rem;
-}
-
-main > section:nth-child(2) strong {
-    color: var(--carbon);
-    font-size: 0.9rem;
-}
-
-
-/* ==========================================
-   CONTENIDO: FONDO Y DISTRIBUCIÓN
-   ========================================== */
-
-main > section:nth-child(3) {
-    background-color: var(--marfil);
-    padding: 1.2rem 0.75rem !important;
-}
-
-main > section:nth-child(3) > .row {
-    align-items: stretch;
-}
-
-
-/* ==========================================
-   ESTILO GENERAL DE LAS TRES TARJETAS
-   ========================================== */
-
-#seleccion-productos > .card,
-#seleccion-caja > .card,
-#personalizar-regalo > .card {
-    height: 100%;
-    padding: 0.85rem !important;
-    background-color: #FFFFFF;
-    border: 1px solid #E3DED5;
-    border-radius: 15px !important;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-}
-
-#seleccion-productos h2,
-#seleccion-caja h2,
-#personalizar-regalo h2 {
-    color: var(--verde-bosque) !important;
-    font-size: 1.15rem;
-    margin-bottom: 0.35rem;
-}
-
-#seleccion-productos > .card > p,
-#seleccion-caja > .card > p,
-#personalizar-regalo > .card > p {
-    color: #666666 !important;
-    font-size: 0.82rem;
-    line-height: 1.4;
-    margin-bottom: 0.55rem;
-}
-
-
-/* ==========================================
-   PASO 1: TUS PRODUCTOS
-   ========================================== */
-
-#lista-productos > .row {
-    align-items: center;
-    padding-top: 0.45rem !important;
-    padding-bottom: 0.45rem !important;
-    margin-left: 0;
-    margin-right: 0;
-}
-
-#lista-productos > .row > .col-4 {
-    width: 25%;
-}
-
-#lista-productos > .row > .col-8 {
-    width: 75%;
-}
-
-#lista-productos img {
-    display: block;
-    width: 65px;
-    height: 65px;
-    object-fit: contain;
-}
-
-#lista-productos .row .col-md-6 {
-    width: 50%;
-}
-
-#lista-productos h3 {
-    color: var(--carbon);
-    font-size: 0.82rem;
-    line-height: 1.3;
-    margin-bottom: 0.2rem !important;
-}
-
-#lista-productos strong {
-    color: #198754 !important;
-    font-size: 0.85rem;
-}
-
-#lista-productos .input-group {
-    max-width: 105px;
-    margin-left: auto;
-}
-
-#lista-productos .input-group .btn {
-    padding: 0.2rem 0.45rem;
-    font-size: 0.8rem;
-}
-
-#lista-productos .input-group .form-control {
-    min-width: 25px;
-    padding: 0.2rem;
-    font-size: 0.8rem;
-}
-
-#seleccion-productos .d-flex {
-    margin-top: 0.8rem !important;
-}
-
-#seleccion-productos .d-flex strong {
-    font-size: 0.85rem;
-}
-
-#seleccion-productos .d-flex .fs-5 {
-    color: #198754 !important;
-    font-size: 1.1rem !important;
-}
-
-
-/* ==========================================
-   PASO 2: ESCOGE TU CAJA
-   ========================================== */
-
-#opciones-caja {
-    margin-top: 0.4rem;
-    --bs-gutter-x: 0.6rem;
-    --bs-gutter-y: 0.6rem;
-}
-
-#opciones-caja .card {
-    height: 100%;
-    padding: 0.35rem !important;
-    border: 1px solid #E0DDD7;
-    border-radius: 11px !important;
-    background-color: #FFFFFF;
-}
-
-#opciones-caja .card.border-success {
-    border: 1.5px solid var(--verde-bosque) !important;
-}
-
-#opciones-caja img {
-    width: 100%;
-    height: 75px;
-    object-fit: contain;
-}
-
-#opciones-caja .card-body {
-    padding: 0.3rem !important;
-}
-
-#opciones-caja h3 {
-    color: var(--carbon);
-    font-size: 0.82rem;
-    line-height: 1.25;
-    margin-bottom: 0;
-}
-
-#opciones-caja .badge {
-    background-color: var(--verde-bosque) !important;
-    font-size: 0.65rem;
-    padding: 0.25rem 0.4rem;
-}
-
-
-/* ==========================================
-   PASO 3: PERSONALIZA TU REGALO
-   ========================================== */
-
-#vista-regalo {
-    align-items: center;
-    --bs-gutter-x: 0.6rem;
-}
-
-#vista-previa {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-#imagen-vista-previa {
-    display: block;
-    width: 85% !important;
-    max-height: 135px;
-    object-fit: contain;
-}
-
-#productos-seleccionados {
-    padding: 0.65rem !important;
-    border: 1px solid #D8D8D3;
-    border-radius: 10px !important;
-}
-
-#productos-seleccionados h3 {
-    color: var(--carbon);
-    font-size: 0.95rem;
-    margin-bottom: 0.4rem;
-}
-
-#lista-seleccionados p {
-    color: var(--carbon);
-    font-size: 0.78rem;
-    line-height: 1.3;
-    margin-bottom: 0.35rem !important;
-}
-
-#productos-seleccionados hr {
-    margin: 0.45rem 0;
-}
-
-#productos-seleccionados .d-flex strong {
-    font-size: 0.82rem;
-}
-
-#total-regalo {
-    color: #198754 !important;
-}
-
-
-/* ==========================================
-   MENSAJE DEL REGALO
-   ========================================== */
-
-#seccion-mensaje {
-    margin-top: 0.75rem !important;
-}
-
-#seccion-mensaje label {
-    color: var(--carbon);
-    font-size: 0.9rem;
-    margin-bottom: 0.3rem;
-}
-
-#mensaje-regalo {
-    min-height: 55px;
-    padding: 0.5rem 0.65rem;
-    border: 1px solid #D8D8D3;
-    border-radius: 7px;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.82rem;
-    resize: vertical;
-}
-
-#mensaje-regalo:focus {
-    border-color: var(--verde-bosque);
-    box-shadow: 0 0 0 0.15rem rgba(24, 61, 48, 0.12);
-}
-
-#contador-mensaje {
-    color: #666666 !important;
-    font-size: 0.75rem;
-}
-
-
-/* ==========================================
-   BOTONES DE ACCIÓN
-   ========================================== */
-
-#acciones-regalo {
-    margin-top: 0.7rem !important;
-}
-
-#acciones-regalo .btn {
-    min-height: 32px;
-    padding: 0.35rem 0.6rem;
-    border-radius: 7px;
-    font-size: 0.8rem;
-}
-
-#btn-cancelar {
-    color: var(--verde-bosque);
-    border-color: var(--verde-bosque);
-    background-color: #FFFFFF;
-}
-
-#btn-cancelar:hover {
-    color: #FFFFFF;
-    background-color: var(--verde-bosque);
-}
-
-#btn-agregar-carrito {
-    color: #FFFFFF;
-    background-color: #198754;
-    border-color: #198754;
-}
-
-#btn-agregar-carrito:hover {
-    background-color: var(--verde-bosque);
-    border-color: var(--verde-bosque);
-}
-
-
-/* ==========================================
-   FOOTER
-   ========================================== */
-
-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 2rem;
-    padding: 2rem 11%;
-    background-color: var(--verde-bosque);
-    color: var(--marfil);
-}
-
-.footer-marca {
-    display: flex;
-    flex-direction: column;
-    gap: 1.1rem;
-}
-
-.footer-marca .marca {
-    font-size: 17px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.redes {
-    display: flex;
-    gap: 0.55rem;
-}
-
-.redes a {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 27px;
-    height: 27px;
-    background-color: var(--marfil);
-    color: var(--verde-bosque);
-    border-radius: 4px;
-    font-size: 17px;
-}
-
-.footer-columna {
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
-    font-size: 0.75rem;
-}
-
-.footer-columna h3 {
-    font-size: 1rem;
-    font-weight: 400;
-    margin-bottom: 0.2rem;
-}
-
-.footer-columna a {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-}
-
-.footer-columna a:hover {
-    color: var(--dorado-suave);
-}
-
-.footer-columna i {
-    font-size: 17px;
-}
-
-
-/* ==========================================
-   RESPONSIVIDAD: TABLET
-   ========================================== */
-
-@media (max-width: 900px) {
-
-    :root {
-        --margen-lateral: 5%;
-    }
-
-    #navegacion {
-        gap: 1.5rem;
-    }
-
-    main > section:first-child h1 {
-        font-size: 2rem;
-    }
-
-    main > section:first-child .row {
-        min-height: 160px;
-    }
-
-    main > section:nth-child(3) {
-        padding: 1rem 0.5rem !important;
-    }
-
-    #lista-productos img {
-        width: 55px;
-        height: 55px;
-    }
-
-    #lista-productos h3 {
-        font-size: 0.75rem;
-    }
-
-    #lista-productos .input-group {
-        max-width: 85px;
-    }
-
-    #imagen-vista-previa {
-        max-height: 115px;
-    }
-
-    footer {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.5rem;
-        padding: 2rem var(--margen-lateral);
-    }
-
-    .footer-marca {
-        grid-column: 1 / -1;
-        align-items: center;
-    }
-}
-
-
-/* ==========================================
-   RESPONSIVIDAD: CELULAR
-   ========================================== */
-
-@media (max-width: 600px) {
-
-    header {
-        font-size: 10px;
-        text-align: center;
-    }
-
-    nav {
-        flex-wrap: wrap;
-        padding: 0.75rem var(--margen-lateral);
-    }
-
-    #logo_name {
-        gap: 0.75rem;
-    }
-
-    #logo_name img {
-        width: 60px;
-    }
-
-    #logo_name span {
-        font-size: 15px;
-    }
-
-    #navegacion {
-        order: 3;
-        width: 100%;
-        justify-content: center;
-        gap: 1.5rem;
-        margin-top: 0.75rem;
-        padding-top: 0.75rem;
-        border-top: 1px solid var(--beige-arena);
-    }
-
-    /* Presentación */
-
-    main > section:first-child {
-        padding-top: 1.5rem !important;
-        padding-bottom: 1.5rem !important;
-    }
-
-    main > section:first-child .col-md-5 {
-        width: 100%;
-    }
-
-    main > section:first-child h1 {
-        font-size: 1.8rem;
-    }
-
-    main > section:first-child .container::after {
-        opacity: 0.18;
-        width: 50%;
-    }
-
-    /* Indicador de pasos */
-
-    main > section:nth-child(2) .col-md-4 {
-        margin-bottom: 0.5rem !important;
-    }
-
-    /* Tarjetas */
-
-    main > section:nth-child(3) {
-        padding: 0.8rem 0.5rem !important;
-    }
-
-    #seleccion-productos,
-    #seleccion-caja,
-    #personalizar-regalo {
-        margin-bottom: 0.5rem;
-    }
-
-    #lista-productos img {
-        width: 65px;
-        height: 65px;
-    }
-
-    #imagen-vista-previa {
-        max-height: 150px;
-    }
-
-    #acciones-regalo {
-        flex-direction: column;
-    }
-
-    /* Footer */
-
-    footer {
-        grid-template-columns: repeat(2, 1fr);
-        padding: 2rem var(--margen-lateral);
-    }
-}
-
-
-/* ==========================================
-   AJUSTES DE ALTURA Y DISTRIBUCIÓN
-   ========================================== */
-
-/* Distribución de las columnas */
-
-main > section:nth-child(3) > .row {
-    align-items: stretch !important;
-}
-
-/* Altura de las tarjetas */
-
-#seleccion-productos > .card,
-#seleccion-caja > .card,
-#personalizar-regalo > .card {
-    height: 100% !important;
-    min-height: 0;
-    padding: 1rem !important;
-}
-
-/* Tamaño de las imágenes de las cajas */
-
-#opciones-caja img {
-    height: 75px;
-    object-fit: contain;
-}
-
-#opciones-caja .card {
-    padding: 0.35rem !important;
-}
-
-/* Tamaño de la vista previa */
-
-#vista-previa {
-    min-height: 145px;
-}
-
-#imagen-vista-previa {
-    width: 80% !important;
-    max-height: 135px;
-    object-fit: contain;
-}
-
-/* Distribución del resumen */
-
-#productos-seleccionados {
-    height: auto !important;
-    padding: 0.65rem !important;
-}
-
-/* Espaciado del mensaje */
-
-#seccion-mensaje {
-    margin-top: 0.75rem !important;
-}
-
-#mensaje-regalo {
-    min-height: 78px;
-}
-
-/* Espaciado de los botones */
-
-#acciones-regalo {
-    margin-top: 0.7rem !important;
-}
-
-
-/* ==========================================
-   RESPONSIVIDAD: TABLET
-   ========================================== */
-
-@media (max-width: 991.98px) {
-
-    #seleccion-productos > .card,
-    #seleccion-caja > .card,
-    #personalizar-regalo > .card {
-        height: 100% !important;
-    }
-}
-
-
-/* ==========================================
-   RESPONSIVIDAD: CELULAR
-   ========================================== */
-
-@media (max-width: 600px) {
-
-    main > section:nth-child(3) > .row {
-        align-items: stretch !important;
-    }
-
-    #seleccion-productos > .card,
-    #seleccion-caja > .card,
-    #personalizar-regalo > .card {
-        height: auto !important;
-    }
-}
-
-
-/* ==========================================
-   EFECTOS VISUALES Y TRANSICIONES
-   ========================================== */
-
-/* Transiciones generales de las tarjetas */
-
-#seleccion-productos > .card,
-#seleccion-caja > .card,
-#personalizar-regalo > .card {
-    transition: box-shadow 0.3s ease,
-                border-color 0.3s ease;
-}
-
-#seleccion-productos > .card:hover,
-#seleccion-caja > .card:hover,
-#personalizar-regalo > .card:hover {
-    box-shadow: 0 8px 22px rgba(24, 61, 48, 0.09);
-    border-color: var(--verde-salvia);
-}
-
-
-/* Movimiento de los productos */
-
-#lista-productos > .row {
-    transition: background-color 0.25s ease;
-    border-radius: 8px;
-}
-
-#lista-productos > .row:hover {
-    background-color: #F2F6F1;
-}
-
-#lista-productos img {
-    transition: transform 0.3s ease;
-}
-
-#lista-productos > .row:hover img {
-    transform: scale(1.07);
-}
-
-
-/* Movimiento de las opciones de caja */
-
-#opciones-caja .card {
-    transition: transform 0.25s ease,
-                box-shadow 0.25s ease,
-                background-color 0.25s ease;
-}
-
-#opciones-caja .card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 6px 14px rgba(24, 61, 48, 0.10);
-}
-
-#opciones-caja .card img {
-    transition: transform 0.3s ease;
-}
-
-#opciones-caja .card:hover img {
-    transform: scale(1.06);
-}
-
-#opciones-caja .card.border-success {
-    background-color: #F2F6F1;
-    box-shadow: 0 3px 10px rgba(24, 61, 48, 0.08);
-}
-
-
-/* Movimiento de la imagen del regalo */
-
-#imagen-vista-previa {
-    animation: regalo-flotante 4s ease-in-out infinite;
-}
-
-@keyframes regalo-flotante {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-6px);
-    }
-}
-
-
-/* Efectos del campo de mensaje */
-
-#mensaje-regalo {
-    transition: border-color 0.25s ease,
-                box-shadow 0.25s ease;
-}
-
-#mensaje-regalo:focus {
-    border-color: var(--verde-bosque);
-    box-shadow: 0 0 0 3px rgba(24, 61, 48, 0.10);
-}
-
-
-/* Efectos de los botones */
-
-#acciones-regalo .btn {
-    transition: transform 0.2s ease,
-                background-color 0.25s ease,
-                box-shadow 0.25s ease;
-}
-
-#acciones-regalo .btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(24, 61, 48, 0.15);
-}
-
-#acciones-regalo .btn:active {
-    transform: scale(0.98);
-}
-
-
-/* Respeta la preferencia de movimiento reducido */
-
-@media (prefers-reduced-motion: reduce) {
-    #imagen-vista-previa {
-        animation: none;
-    }
-
-    #seleccion-productos > .card,
-    #seleccion-caja > .card,
-    #personalizar-regalo > .card,
-    #lista-productos img,
-    #opciones-caja .card,
-    #opciones-caja .card img,
-    #acciones-regalo .btn {
-        transition: none;
-    }
-}
-
-/* ==========================================
-   COMBINACIÓN DE COLORES
-   ========================================== */
-
-/* Fondo general */
-
-main > section:nth-child(3) {
-    background-color: var(--marfil);
-}
-
-/* Fondo de las tarjetas */
-
-#seleccion-productos > .card,
-#personalizar-regalo > .card {
-    background-color: #FCFAF6;
-}
-
-/* Fondo de la selección de cajas */
-
-#seleccion-caja > .card {
-    background-color: #FCFAF6;
-}
-
-/* Fondo de las opciones de caja */
-
-#opciones-caja .card {
-    background-color: #FCFAF6;
-    border-color: #D5DDD2;
-}
-
-/* Opción seleccionada */
-
-#opciones-caja .card.border-success {
-    background-color: #DCE5DA;
-    border-color: var(--verde-bosque) !important;
-}
-
-/* Resumen del regalo */
-
-#productos-seleccionados {
-    background-color: #E8EDE5;
-    border-color: #D5DDD2;
-}
-
-/* Campo de mensaje */
-
-#mensaje-regalo {
-    background-color: #FCFAF6;
-    border-color: #D5DDD2;
-}
-
-/* Separadores */
-
-#lista-productos > .row {
-    border-color: #DDDCD2 !important;
-}
-
-
-/* Imagen del banner principal */
-main > section:first-child .img-regalo-banner {
-    width: 85% !important;
-    max-width: 430px;
-    height: 230px !important;
-    max-height: none !important;
-    object-fit: contain;
-    object-position: center;
-    margin-left: auto;
-    transform: none;
-}
-
-/* Adaptación para tablets y celulares */
-@media (max-width: 768px) {
-    main > section:first-child .img-regalo-banner {
-        width: 100% !important;
-        max-width: 100%;
-        height: 240px !important;
-        object-fit: contain;
-        margin: auto;
-    }
-}
-
+   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@400;500&display=swap');
+
+   :root {
+       --verde-bosque: #183D30;
+       --champagne: #E8D8C3;
+       --marfil: #F7F3EB;
+       --dorado-suave: #C5A477;
+       --verde-salvia: #A5B09A;
+       --beige-arena: #D8C5AC;
+       --carbon: #292B27;
+   
+       --margen-lateral: 8%;
+   }
+   
+   
+   /* ==========================================
+      CONFIGURACIÓN GENERAL
+      ========================================== */
+   
+   *,
+   *::before,
+   *::after {
+       margin: 0;
+       padding: 0;
+       box-sizing: border-box;
+   }
+   
+   body {
+       display: flex;
+       flex-direction: column;
+       min-height: 100dvh;
+       background-color: var(--marfil);
+       color: var(--carbon);
+       font-family: 'Inter', sans-serif;
+   }
+   
+   main {
+       flex: 1;
+   }
+   
+   a {
+       color: inherit;
+       text-decoration: none;
+   }
+   
+   
+   /* ==========================================
+      BARRA SUPERIOR
+      ========================================== */
+   
+   header {
+       display: flex;
+       justify-content: center;
+       align-items: center;
+       padding: 0.4rem 1rem;
+       background-color: var(--verde-bosque);
+       color: var(--champagne);
+       font-family: 'Playfair Display', serif;
+       font-size: 11px;
+   }
+   
+   
+   /* ==========================================
+      NAVEGACIÓN
+      ========================================== */
+   
+   nav {
+       display: flex;
+       justify-content: space-between;
+       align-items: center;
+       padding: 0.5rem var(--margen-lateral);
+       background-color: var(--champagne);
+       min-height: 70px;
+   }
+   
+   #logo_name img {
+       height: auto;
+   }
+   
+   #navegacion {
+       display: flex;
+       gap: 2.5rem;
+       list-style: none;
+       font-size: 12px;
+   }
+   
+   #navegacion a:hover {
+       color: var(--dorado-suave);
+   }
+   
+   #dibujitos {
+       display: flex;
+       align-items: center;
+       gap: 1rem;
+   }
+   
+   #dibujitos a {
+       display: flex;
+   }
+   
+   #dibujitos a:hover {
+       color: var(--dorado-suave);
+   }
+   
+   #dibujitos svg {
+       width: 18px;
+       height: 18px;
+       cursor: pointer;
+   }
+   
+   
+   /* ==========================================
+      PRESENTACIÓN: CREA UN REGALO ÚNICO
+      ========================================== */
+   
+   main > section:first-child {
+       background-color: var(--verde-bosque);
+       color: var(--marfil);
+       padding-top: 1.5rem !important;
+       padding-bottom: 1.5rem !important;
+   }
+   
+   main > section:first-child h1 {
+       color: var(--marfil);
+       font-family: 'Playfair Display', serif;
+       font-size: 2.4rem;
+       font-weight: 500;
+       line-height: 1.2;
+       margin-bottom: 0.8rem;
+   }
+   
+   main > section:first-child p {
+       color: var(--marfil);
+       font-size: 1rem;
+       line-height: 1.5;
+   }
+   
+   main > section:first-child img {
+       display: block;
+       width: 75%;
+       max-height: 190px;
+       margin: auto;
+       object-fit: contain;
+   }
+   
+   
+   
+   /* ==========================================
+      INDICADOR DE LOS TRES PASOS
+      ========================================== */
+   
+   main > section:nth-child(2) {
+       background-color: var(--champagne) !important;
+       padding-top: 0.8rem !important;
+       padding-bottom: 0.8rem !important;
+   }
+   
+   main > section:nth-child(2) .row {
+       align-items: center;
+   }
+   
+   main > section:nth-child(2) .col-md-4 {
+       display: flex;
+       justify-content: center;
+       align-items: center;
+       margin-bottom: 0 !important;
+   }
+   
+   main > section:nth-child(2) .badge {
+       width: 34px;
+       height: 34px;
+       display: inline-flex;
+       justify-content: center;
+       align-items: center;
+       background-color: var(--verde-bosque) !important;
+       font-size: 0.9rem;
+   }
+   
+   main > section:nth-child(2) strong {
+       color: var(--carbon);
+       font-size: 0.9rem;
+   }
+   
+   
+   /* ==========================================
+      CONTENIDO: FONDO Y DISTRIBUCIÓN
+      ========================================== */
+   
+   main > section:nth-child(3) {
+       background-color: var(--marfil);
+       padding: 1.2rem 0.75rem !important;
+   }
+   
+   main > section:nth-child(3) > .row {
+       align-items: stretch;
+   }
+   
+   
+   /* ==========================================
+      ESTILO GENERAL DE LAS TRES TARJETAS
+      ========================================== */
+   
+   #seleccion-productos > .card,
+   #seleccion-caja > .card,
+   #personalizar-regalo > .card {
+       height: 100%;
+       padding: 0.85rem !important;
+       background-color: #FFFFFF;
+       border: 1px solid #E3DED5;
+       border-radius: 15px !important;
+       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+   }
+   
+   #seleccion-productos h2,
+   #seleccion-caja h2,
+   #personalizar-regalo h2 {
+       color: var(--verde-bosque) !important;
+       font-size: 1.15rem;
+       margin-bottom: 0.35rem;
+   }
+   
+   #seleccion-productos > .card > p,
+   #seleccion-caja > .card > p,
+   #personalizar-regalo > .card > p {
+       color: #666666 !important;
+       font-size: 0.82rem;
+       line-height: 1.4;
+       margin-bottom: 0.55rem;
+   }
+   
+   
+   /* ==========================================
+      PASO 1: TUS PRODUCTOS
+      ========================================== */
+   
+   #lista-productos > .row {
+       align-items: center;
+       padding-top: 0.45rem !important;
+       padding-bottom: 0.45rem !important;
+       margin-left: 0;
+       margin-right: 0;
+   }
+   
+   #lista-productos > .row > .col-4 {
+       width: 25%;
+   }
+   
+   #lista-productos > .row > .col-8 {
+       width: 75%;
+   }
+   
+   #lista-productos img {
+       display: block;
+       width: 65px;
+       height: 65px;
+       object-fit: contain;
+   }
+   
+   #lista-productos .row .col-md-6 {
+       width: 50%;
+   }
+   
+   #lista-productos h3 {
+       color: var(--carbon);
+       font-size: 0.82rem;
+       line-height: 1.3;
+       margin-bottom: 0.2rem !important;
+   }
+   
+   #lista-productos strong {
+       color: #198754 !important;
+       font-size: 0.85rem;
+   }
+   
+   #lista-productos .input-group {
+       max-width: 105px;
+       margin-left: auto;
+   }
+   
+   #lista-productos .input-group .btn {
+       padding: 0.2rem 0.45rem;
+       font-size: 0.8rem;
+   }
+   
+   #lista-productos .input-group .form-control {
+       min-width: 25px;
+       padding: 0.2rem;
+       font-size: 0.8rem;
+   }
+   
+   #seleccion-productos .d-flex {
+       margin-top: 0.8rem !important;
+   }
+   
+   #seleccion-productos .d-flex strong {
+       font-size: 0.85rem;
+   }
+   
+   #seleccion-productos .d-flex .fs-5 {
+       color: #198754 !important;
+       font-size: 1.1rem !important;
+   }
+   
+   
+   /* ==========================================
+      PASO 2: ESCOGE TU CAJA
+      ========================================== */
+   
+   #opciones-caja {
+       margin-top: 0.4rem;
+       --bs-gutter-x: 0.6rem;
+       --bs-gutter-y: 0.6rem;
+   }
+   
+   #opciones-caja .card {
+       height: 100%;
+       padding: 0.35rem !important;
+       border: 1px solid #E0DDD7;
+       border-radius: 11px !important;
+       background-color: #FFFFFF;
+   }
+   
+   #opciones-caja .card.border-success {
+       border: 1.5px solid var(--verde-bosque) !important;
+   }
+   
+   #opciones-caja img {
+       width: 100%;
+       height: 75px;
+       object-fit: contain;
+   }
+   
+   #opciones-caja .card-body {
+       padding: 0.3rem !important;
+   }
+   
+   #opciones-caja h3 {
+       color: var(--carbon);
+       font-size: 0.82rem;
+       line-height: 1.25;
+       margin-bottom: 0;
+   }
+   
+   #opciones-caja .badge {
+       background-color: var(--verde-bosque) !important;
+       font-size: 0.65rem;
+       padding: 0.25rem 0.4rem;
+   }
+   
+   
+   /* ==========================================
+      PASO 3: PERSONALIZA TU REGALO
+      ========================================== */
+   
+   #vista-regalo {
+       align-items: center;
+       --bs-gutter-x: 0.6rem;
+   }
+   
+   #vista-previa {
+       display: flex;
+       justify-content: center;
+       align-items: center;
+   }
+   
+   #imagen-vista-previa {
+       display: block;
+       width: 85% !important;
+       max-height: 135px;
+       object-fit: contain;
+   }
+   
+   #productos-seleccionados {
+       padding: 0.65rem !important;
+       border: 1px solid #D8D8D3;
+       border-radius: 10px !important;
+   }
+   
+   #productos-seleccionados h3 {
+       color: var(--carbon);
+       font-size: 0.95rem;
+       margin-bottom: 0.4rem;
+   }
+   
+   #lista-seleccionados p {
+       color: var(--carbon);
+       font-size: 0.78rem;
+       line-height: 1.3;
+       margin-bottom: 0.35rem !important;
+   }
+   
+   #productos-seleccionados hr {
+       margin: 0.45rem 0;
+   }
+   
+   #productos-seleccionados .d-flex strong {
+       font-size: 0.82rem;
+   }
+   
+   #total-regalo {
+       color: #198754 !important;
+   }
+   
+   
+   /* ==========================================
+      MENSAJE DEL REGALO
+      ========================================== */
+   
+   #seccion-mensaje {
+       margin-top: 0.75rem !important;
+   }
+   
+   #seccion-mensaje label {
+       color: var(--carbon);
+       font-size: 0.9rem;
+       margin-bottom: 0.3rem;
+   }
+   
+   #mensaje-regalo {
+       min-height: 55px;
+       padding: 0.5rem 0.65rem;
+       border: 1px solid #D8D8D3;
+       border-radius: 7px;
+       font-family: 'Inter', sans-serif;
+       font-size: 0.82rem;
+       resize: vertical;
+   }
+   
+   #mensaje-regalo:focus {
+       border-color: var(--verde-bosque);
+       box-shadow: 0 0 0 0.15rem rgba(24, 61, 48, 0.12);
+   }
+   
+   #contador-mensaje {
+       color: #666666 !important;
+       font-size: 0.75rem;
+   }
+   
+   
+   /* ==========================================
+      BOTONES DE ACCIÓN
+      ========================================== */
+   
+   #acciones-regalo {
+       margin-top: 0.7rem !important;
+   }
+   
+   #acciones-regalo .btn {
+       min-height: 32px;
+       padding: 0.35rem 0.6rem;
+       border-radius: 7px;
+       font-size: 0.8rem;
+   }
+   
+   #btn-cancelar {
+       color: var(--verde-bosque);
+       border-color: var(--verde-bosque);
+       background-color: #FFFFFF;
+   }
+   
+   #btn-cancelar:hover {
+       color: #FFFFFF;
+       background-color: var(--verde-bosque);
+   }
+   
+   #btn-agregar-carrito {
+       color: #FFFFFF;
+       background-color: #198754;
+       border-color: #198754;
+   }
+   
+   #btn-agregar-carrito:hover {
+       background-color: var(--verde-bosque);
+       border-color: var(--verde-bosque);
+   }
+   
+   
+   /* ==========================================
+      FOOTER
+      ========================================== */
+   
+   footer {
+       display: flex;
+       justify-content: space-between;
+       align-items: flex-start;
+       gap: 2rem;
+       padding: 2rem 11%;
+       background-color: var(--verde-bosque);
+       color: var(--marfil);
+   }
+   
+   .footer-marca {
+       display: flex;
+       flex-direction: column;
+       gap: 1.1rem;
+   }
+   
+   .footer-marca .marca {
+       font-size: 17px;
+       text-transform: uppercase;
+       letter-spacing: 0.5px;
+   }
+   
+   .redes {
+       display: flex;
+       gap: 0.55rem;
+   }
+   
+   .redes a {
+       display: flex;
+       justify-content: center;
+       align-items: center;
+       width: 27px;
+       height: 27px;
+       background-color: var(--marfil);
+       color: var(--verde-bosque);
+       border-radius: 4px;
+       font-size: 17px;
+   }
+   
+   .footer-columna {
+       display: flex;
+       flex-direction: column;
+       gap: 0.7rem;
+       font-size: 0.75rem;
+   }
+   
+   .footer-columna h3 {
+       font-size: 1rem;
+       font-weight: 400;
+       margin-bottom: 0.2rem;
+   }
+   
+   .footer-columna a {
+       display: flex;
+       align-items: center;
+       gap: 0.65rem;
+   }
+   
+   .footer-columna a:hover {
+       color: var(--dorado-suave);
+   }
+   
+   .footer-columna i {
+       font-size: 17px;
+   }
+   
+   
+   /* ==========================================
+      RESPONSIVIDAD: TABLET
+      ========================================== */
+   
+   @media (max-width: 900px) {
+   
+       :root {
+           --margen-lateral: 5%;
+       }
+   
+       #navegacion {
+           gap: 1.5rem;
+       }
+   
+       main > section:first-child h1 {
+           font-size: 2rem;
+       }
+   
+       main > section:first-child .row {
+           min-height: 160px;
+       }
+   
+       main > section:nth-child(3) {
+           padding: 1rem 0.5rem !important;
+       }
+   
+       #lista-productos img {
+           width: 55px;
+           height: 55px;
+       }
+   
+       #lista-productos h3 {
+           font-size: 0.75rem;
+       }
+   
+       #lista-productos .input-group {
+           max-width: 85px;
+       }
+   
+       #imagen-vista-previa {
+           max-height: 115px;
+       }
+   
+       footer {
+           display: grid;
+           grid-template-columns: repeat(3, 1fr);
+           gap: 1.5rem;
+           padding: 2rem var(--margen-lateral);
+       }
+   
+       .footer-marca {
+           grid-column: 1 / -1;
+           align-items: center;
+       }
+   }
+   
+   
+   /* ==========================================
+      RESPONSIVIDAD: CELULAR
+      ========================================== */
+   
+   @media (max-width: 600px) {
+   
+       header {
+           font-size: 10px;
+           text-align: center;
+       }
+   
+       nav {
+           flex-wrap: wrap;
+           padding: 0.75rem var(--margen-lateral);
+       }
+   
+       #logo_name {
+           gap: 0.75rem;
+       }
+   
+       #logo_name img {
+           width: 60px;
+       }
+   
+       #logo_name span {
+           font-size: 15px;
+       }
+   
+       #navegacion {
+           order: 3;
+           width: 100%;
+           justify-content: center;
+           gap: 1.5rem;
+           margin-top: 0.75rem;
+           padding-top: 0.75rem;
+           border-top: 1px solid var(--beige-arena);
+       }
+   
+       /* Presentación */
+   
+       main > section:first-child {
+           padding-top: 1.5rem !important;
+           padding-bottom: 1.5rem !important;
+       }
+   
+       main > section:first-child .col-md-5 {
+           width: 100%;
+       }
+   
+       main > section:first-child h1 {
+           font-size: 1.8rem;
+       }
+   
+       main > section:first-child .container::after {
+           opacity: 0.18;
+           width: 50%;
+       }
+   
+       /* Indicador de pasos */
+   
+       main > section:nth-child(2) .col-md-4 {
+           margin-bottom: 0.5rem !important;
+       }
+   
+       /* Tarjetas */
+   
+       main > section:nth-child(3) {
+           padding: 0.8rem 0.5rem !important;
+       }
+   
+       #seleccion-productos,
+       #seleccion-caja,
+       #personalizar-regalo {
+           margin-bottom: 0.5rem;
+       }
+   
+       #lista-productos img {
+           width: 65px;
+           height: 65px;
+       }
+   
+       #imagen-vista-previa {
+           max-height: 150px;
+       }
+   
+       #acciones-regalo {
+           flex-direction: column;
+       }
+   
+       /* Footer */
+   
+       footer {
+           grid-template-columns: repeat(2, 1fr);
+           padding: 2rem var(--margen-lateral);
+       }
+   }
+   
+   
+   /* ==========================================
+      AJUSTES DE ALTURA Y DISTRIBUCIÓN
+      ========================================== */
+   
+   /* Distribución de las columnas */
+   
+   main > section:nth-child(3) > .row {
+       align-items: stretch !important;
+   }
+   
+   /* Altura de las tarjetas */
+   
+   #seleccion-productos > .card,
+   #seleccion-caja > .card,
+   #personalizar-regalo > .card {
+       height: 100% !important;
+       min-height: 0;
+       padding: 1rem !important;
+   }
+   
+   /* Tamaño de las imágenes de las cajas */
+   
+   #opciones-caja img {
+       height: 75px;
+       object-fit: contain;
+   }
+   
+   #opciones-caja .card {
+       padding: 0.35rem !important;
+   }
+   
+   /* Tamaño de la vista previa */
+   
+   #vista-previa {
+       min-height: 145px;
+   }
+   
+   #imagen-vista-previa {
+       width: 80% !important;
+       max-height: 135px;
+       object-fit: contain;
+   }
+   
+   /* Distribución del resumen */
+   
+   #productos-seleccionados {
+       height: auto !important;
+       padding: 0.65rem !important;
+   }
+   
+   /* Espaciado del mensaje */
+   
+   #seccion-mensaje {
+       margin-top: 0.75rem !important;
+   }
+   
+   #mensaje-regalo {
+       min-height: 78px;
+   }
+   
+   /* Espaciado de los botones */
+   
+   #acciones-regalo {
+       margin-top: 0.7rem !important;
+   }
+   
+   
+   /* ==========================================
+      RESPONSIVIDAD: TABLET
+      ========================================== */
+   
+   @media (max-width: 991.98px) {
+   
+       #seleccion-productos > .card,
+       #seleccion-caja > .card,
+       #personalizar-regalo > .card {
+           height: 100% !important;
+       }
+   }
+   
+   
+   /* ==========================================
+      RESPONSIVIDAD: CELULAR
+      ========================================== */
+   
+   @media (max-width: 600px) {
+   
+       main > section:nth-child(3) > .row {
+           align-items: stretch !important;
+       }
+   
+       #seleccion-productos > .card,
+       #seleccion-caja > .card,
+       #personalizar-regalo > .card {
+           height: auto !important;
+       }
+   }
+   
+   
+   /* ==========================================
+      EFECTOS VISUALES Y TRANSICIONES
+      ========================================== */
+   
+   /* Transiciones generales de las tarjetas */
+   
+   #seleccion-productos > .card,
+   #seleccion-caja > .card,
+   #personalizar-regalo > .card {
+       transition: box-shadow 0.3s ease,
+                   border-color 0.3s ease;
+   }
+   
+   #seleccion-productos > .card:hover,
+   #seleccion-caja > .card:hover,
+   #personalizar-regalo > .card:hover {
+       box-shadow: 0 8px 22px rgba(24, 61, 48, 0.09);
+       border-color: var(--verde-salvia);
+   }
+   
+   
+   /* Movimiento de los productos */
+   
+   #lista-productos > .row {
+       transition: background-color 0.25s ease;
+       border-radius: 8px;
+   }
+   
+   #lista-productos > .row:hover {
+       background-color: #F2F6F1;
+   }
+   
+   #lista-productos img {
+       transition: transform 0.3s ease;
+   }
+   
+   #lista-productos > .row:hover img {
+       transform: scale(1.07);
+   }
+   
+   
+   /* Movimiento de las opciones de caja */
+   
+   #opciones-caja .card {
+       transition: transform 0.25s ease,
+                   box-shadow 0.25s ease,
+                   background-color 0.25s ease;
+   }
+   
+   #opciones-caja .card:hover {
+       transform: translateY(-4px);
+       box-shadow: 0 6px 14px rgba(24, 61, 48, 0.10);
+   }
+   
+   #opciones-caja .card img {
+       transition: transform 0.3s ease;
+   }
+   
+   #opciones-caja .card:hover img {
+       transform: scale(1.06);
+   }
+   
+   #opciones-caja .card.border-success {
+       background-color: #F2F6F1;
+       box-shadow: 0 3px 10px rgba(24, 61, 48, 0.08);
+   }
+   
+   
+   /* Movimiento de la imagen del regalo */
+   
+   #imagen-vista-previa {
+       animation: regalo-flotante 4s ease-in-out infinite;
+   }
+   
+   @keyframes regalo-flotante {
+       0%, 100% {
+           transform: translateY(0);
+       }
+   
+       50% {
+           transform: translateY(-6px);
+       }
+   }
+   
+   
+   /* Efectos del campo de mensaje */
+   
+   #mensaje-regalo {
+       transition: border-color 0.25s ease,
+                   box-shadow 0.25s ease;
+   }
+   
+   #mensaje-regalo:focus {
+       border-color: var(--verde-bosque);
+       box-shadow: 0 0 0 3px rgba(24, 61, 48, 0.10);
+   }
+   
+   
+   /* Efectos de los botones */
+   
+   #acciones-regalo .btn {
+       transition: transform 0.2s ease,
+                   background-color 0.25s ease,
+                   box-shadow 0.25s ease;
+   }
+   
+   #acciones-regalo .btn:hover {
+       transform: translateY(-2px);
+       box-shadow: 0 4px 10px rgba(24, 61, 48, 0.15);
+   }
+   
+   #acciones-regalo .btn:active {
+       transform: scale(0.98);
+   }
+   
+   
+   /* Respeta la preferencia de movimiento reducido */
+   
+   @media (prefers-reduced-motion: reduce) {
+       #imagen-vista-previa {
+           animation: none;
+       }
+   
+       #seleccion-productos > .card,
+       #seleccion-caja > .card,
+       #personalizar-regalo > .card,
+       #lista-productos img,
+       #opciones-caja .card,
+       #opciones-caja .card img,
+       #acciones-regalo .btn {
+           transition: none;
+       }
+   }
+   
+   /* ==========================================
+      COMBINACIÓN DE COLORES
+      ========================================== */
+   
+   /* Fondo general */
+   
+   main > section:nth-child(3) {
+       background-color: var(--marfil);
+   }
+   
+   /* Fondo de las tarjetas */
+   
+   #seleccion-productos > .card,
+   #personalizar-regalo > .card {
+       background-color: #FCFAF6;
+   }
+   
+   /* Fondo de la selección de cajas */
+   
+   #seleccion-caja > .card {
+       background-color: #FCFAF6;
+   }
+   
+   /* Fondo de las opciones de caja */
+   
+   #opciones-caja .card {
+       background-color: #FCFAF6;
+       border-color: #D5DDD2;
+   }
+   
+   /* Opción seleccionada */
+   
+   #opciones-caja .card.border-success {
+       background-color: #DCE5DA;
+       border-color: var(--verde-bosque) !important;
+   }
+   
+   /* Resumen del regalo */
+   
+   #productos-seleccionados {
+       background-color: #E8EDE5;
+       border-color: #D5DDD2;
+   }
+   
+   /* Campo de mensaje */
+   
+   #mensaje-regalo {
+       background-color: #FCFAF6;
+       border-color: #D5DDD2;
+   }
+   
+   /* Separadores */
+   
+   #lista-productos > .row {
+       border-color: #DDDCD2 !important;
+   }
+   
+   
+   /* Imagen del banner principal */
+   main > section:first-child .img-regalo-banner {
+       width: 85% !important;
+       max-width: 430px;
+       height: 230px !important;
+       max-height: none !important;
+       object-fit: contain;
+       object-position: center;
+       margin-left: auto;
+       transform: none;
+   }
+   
+   /* Adaptación para tablets y celulares */
+   @media (max-width: 768px) {
+       main > section:first-child .img-regalo-banner {
+           width: 100% !important;
+           max-width: 100%;
+           height: 240px !important;
+           object-fit: contain;
+           margin: auto;
+       }
+   }
+   
+   /* ==========================================
+      MENÚ DESPLEGABLE DEL USUARIO
+      ========================================== */
+   
+   .menu-usuario {
+       position: relative;
+   }
+   
+   .menu-usuario summary {
+       display: flex;
+       list-style: none;   /* quita la flechita (Chrome, Edge, Firefox) */
+       cursor: pointer;
+   }
+   
+   /* Quita la flechita en Safari */
+   .menu-usuario summary::-webkit-details-marker {
+       display: none;
+   }
+   
+   .menu-usuario summary:hover,
+   .menu-usuario[open] summary {
+       color: var(--dorado-suave);
+   }
+   
+   .menu-usuario-opciones {
+       position: absolute;
+       top: calc(100% + 0.75rem);
+       right: 0;
+       z-index: 10;
+       display: flex;
+       flex-direction: column;
+       min-width: 200px;
+       padding: 0.4rem 0;
+       background-color: var(--marfil);
+       border: 1px solid var(--beige-arena);
+       border-radius: 6px;
+       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+   }
+   
+   .menu-usuario-opciones a {
+       display: flex;
+       align-items: center;
+       gap: 0.6rem;
+       padding: 0.6rem 1rem;
+       font-size: 12px;
+       white-space: nowrap;
+   }
+   
+   .menu-usuario-opciones a i {
+       font-size: 16px;
+       color: var(--verde-bosque);
+   }
+   
+   .menu-usuario-opciones a:hover {
+       background-color: var(--champagne);
+   }

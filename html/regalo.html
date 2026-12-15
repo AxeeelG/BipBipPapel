@@ -19,7 +19,7 @@
      <header>Envíos a todo México &nbsp;|&nbsp; Compra mínima de $500 MXN</header>
 
     <nav>
-        <a href="#" id="logo_name">
+        <a href="../index.html" id="logo_name">
             <img src="../assets/img/logotipos/logo_transparente.png" alt="Logo Bip Bip Papel" width="100">
         </a>
 
@@ -74,7 +74,7 @@
                     <div class="col-md-7">
                         <img src="../assets/img/cajasderegalos/Caja regalo banner.png"
                             alt="Regalo elegante Bip Bip Papel"
-                            class="img-fluid img-regalo-banner"">
+                            class="img-fluid img-regalo-banner">
                     </div>
 
 
@@ -608,6 +608,16 @@
             <a href="#"><i class="ti ti-device-desktop"></i> Desktop</a>
         </div>
     </footer>
+    <!-- Cierra el menú de usuario al dar clic fuera de él -->
+    <script>
+        document.addEventListener("click", function (e) {
+            const menu = document.querySelector(".menu-usuario");
+            if (menu && !menu.contains(e.target)) {
+                menu.removeAttribute("open");
+            }
+        });
+    </script>
+
     <script src="../js/regalo.js"></script>
 </body>
 </html>
