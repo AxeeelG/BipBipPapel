@@ -160,3 +160,23 @@ root {
       }
   }
   
+
+  #btnformEnviarContacto{
+ width: 100px;
+ background-color:blue ;
+ text-align: center;
+ color: white;
+  border: none;
+  padding: 20px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+  }
+
+  #bipbip{
+    background-color: var(--color-fondo);
+    border: 2px solid powderblue;
+  }
