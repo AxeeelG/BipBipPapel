@@ -303,9 +303,9 @@ Recuperar contraseña	html/recuperarPassword.html	Recuperación de contraseña
 Admin	html/Administrador.html	Panel de administración
 📸 Capturas de pantalla
 Inicio
-https://assets/img/readme/inicio.png
+https://assets/img/readme/tienda.jpeg
 Carrito
-https://assets/img/readme/carrito.png
+https://assets/img/readme/carrito.jpeg
 🧪 Notas de prueba
 
     La lógica del carrito se puede probar sin backend: agrega productos, cambia cantidades, aplica BBP10 y verifica la compra mínima de $500 MXN.
