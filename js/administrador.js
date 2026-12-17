@@ -9,8 +9,10 @@ const semanas = [
       pedidos: [['#BIP-1000','Laura Torres',410,'Por preparar'],['#BIP-0999','Jorge Díaz',270,'En tránsito'],['#BIP-0998','Ana Ruiz',535,'Entregado']] }
 ];
 const productos = [
-    ['Cuaderno Clásico','Cuadernos',127,7], ['Plumas Gel','Plumas',97,40],
-    ['Libreta Espiral','Libretas',80,28], ['Marcadores Pastel','Papelería',84,50],
+    ['Cuaderno Clásico','Cuadernos',127,7], 
+    ['Plumas Gel','Plumas',97,40],
+    ['Libreta Espiral','Libretas',80,28], 
+    ['Marcadores Pastel','Papelería',84,50],
     ['Borrador','Accesorios',46,120]
 ];
 const administradores = [
@@ -81,6 +83,7 @@ function actualizar() {
         nodo.firstChild.append(elemento('small',estado,estado === 'Por preparar' ? 'alerta' : ''));
         return nodo;
     }));
+    /*
     porId('inventario').replaceChildren(...lista.map(producto => {
         const tr = elemento('tr');
         for (const valor of producto) tr.append(elemento('td',valor));
@@ -88,6 +91,7 @@ function actualizar() {
         tr.append(elemento('td',bajo ? 'Stock bajo' : 'Disponible',bajo ? 'alerta' : ''));
         return tr;
     }));
+    */
     const equipo = cambios.invitaciones.map(i => [i.nombre,i.rol,'Invitación']);
     porId('equipo').replaceChildren(...[...administradores,...equipo].map(persona => {
         const nodo = fila(persona);
@@ -118,8 +122,12 @@ for (const boton of document.querySelectorAll('[data-abrir]')) {
 for (const dialogo of document.querySelectorAll('.panel dialog')) {
     const form = dialogo.querySelector('form');
     dialogo.querySelector('[data-cerrar]').onclick = () => dialogo.close();
-    form.addEventListener('input',e => e.target.setCustomValidity(''));
-    form.addEventListener('submit',e => {
+   form.addEventListener('input', e => e.target.setCustomValidity(''));
+
+// El formulario de productos se procesa en el otro archivo.
+if (dialogo.id === 'producto') continue;
+
+form.addEventListener('submit', e => {
         e.preventDefault();
         for (const campo of form.querySelectorAll('input')) {
             if (!campo.value.trim()) {

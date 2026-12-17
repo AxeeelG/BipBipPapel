@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,8 +10,13 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
     <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="../css/administrador.css">
-    <script src="../js/administrador.js" defer></script> 
+    <script src="../js/administrador.js" defer></script>
+    <script src="../api.js"></script>
+    <script src="../app.js"></script>
+   <script src="../js/sesion.js"></script>
+
 </head>
+
 <body>
     <header>Envíos a todo México &nbsp;|&nbsp; Compra mínima de $500 MXN</header>
 
@@ -29,29 +35,53 @@
 
         <div id="dibujitos">
             <a href="../html/regalo.html" aria-label="Regalos">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-gift"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 9a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1l0 -2" /><path d="M12 8l0 13" /><path d="M19 12v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7" /><path d="M7.5 8a2.5 2.5 0 0 1 0 -5a4.8 8 0 0 1 4.5 5a4.8 8 0 0 1 4.5 -5a2.5 2.5 0 0 1 0 5" /></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+                    class="icon icon-tabler icons-tabler-outline icon-tabler-gift">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M3 9a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1l0 -2" />
+                    <path d="M12 8l0 13" />
+                    <path d="M19 12v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7" />
+                    <path d="M7.5 8a2.5 2.5 0 0 1 0 -5a4.8 8 0 0 1 4.5 5a4.8 8 0 0 1 4.5 -5a2.5 2.5 0 0 1 0 5" />
+                </svg>
             </a>
             <details class="menu-usuario">
                 <summary aria-label="Mi cuenta">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-user"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" /><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+                        class="icon icon-tabler icons-tabler-outline icon-tabler-user">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
+                        <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+                    </svg>
                 </summary>
-            
+
                 <div class="menu-usuario-opciones">
                     <a href="../html/login.html"><i class="ti ti-login"></i> Iniciar sesión</a>
-                    <a href="../html/Administrador.html"><i class="ti ti-settings"></i> Vista de administrador</a>
+               <!--<a href="../html/Administrador.html"><i class="ti ti-settings"></i> Vista de administrador</a>-->
                 </div>
             </details>
             <a href="../html/carrito.html" aria-label="Tu carrito">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-shopping-cart"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M17 17h-11v-14h-2" /><path d="M6 5l14 1l-1 7h-13" /></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+                    class="icon icon-tabler icons-tabler-outline icon-tabler-shopping-cart">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                    <path d="M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                    <path d="M17 17h-11v-14h-2" />
+                    <path d="M6 5l14 1l-1 7h-13" />
+                </svg>
             </a>
         </div>
     </nav>
 
     <main class="panel">
         <div class="intro">
-            <div><h1>Vista del administrador</h1>
+            <div>
+                <h1>Vista del administrador</h1>
                 <p>Todo lo que necesitas para gestionar tu papelería.</p>
-                <small>Datos de ejemplo · Importes en MXN</small></div>
+                <small>Datos de ejemplo · Importes en MXN</small>
+            </div>
             <div class="controles">
                 <select id="semana" aria-label="Semana del reporte">
                     <option value="0">5–11 nov 2026</option>
@@ -62,34 +92,86 @@
         </div>
         <section class="metricas" id="metricas" aria-label="Resumen de la tienda"></section>
         <div class="analisis">
-            <section><h2>Ventas de la semana</h2><p id="periodo"></p>
-                <ol id="grafica" aria-label="Ventas diarias en pesos"></ol></section>
-            <section><h2>Seguimiento de envíos</h2><p>Del pedido a su destino, sin perder detalle.</p>
-                <ul id="envios"></ul></section>
+            <section>
+                <h2>Ventas de la semana</h2>
+                <p id="periodo"></p>
+                <ol id="grafica" aria-label="Ventas diarias en pesos"></ol>
+            </section>
+            <section>
+                <h2>Seguimiento de envíos</h2>
+                <p>Del pedido a su destino, sin perder detalle.</p>
+                <ul id="envios"></ul>
+            </section>
         </div>
         <div class="detalle">
-            <section><div class="titulo"><h2>Productos e inventario</h2><button data-abrir="producto">+ Agregar</button></div>
+            <section>
+                <div class="titulo">
+                    <h2>Productos e inventario</h2><button data-abrir="producto">+ Agregar</button>
+                </div>
                 <p>Los más vendidos y su disponibilidad</p>
-                <div class="tabla"><table><thead><tr><th>Producto</th><th>Categoría</th><th>Ventas</th><th>Stock</th><th>Estado</th></tr></thead><tbody id="inventario"></tbody></table></div></section>
-            <section><h2>Pedidos recientes</h2><p>Últimos movimientos de tu tienda</p><ul id="pedidos"></ul></section>
-            <section><div class="titulo"><h2>Administradores</h2><button data-abrir="invitacion">+ Invitar</button></div>
-                <p>Controla quién entra y qué puede gestionar.</p><ul id="equipo"></ul></section>
+                <div class="tabla">
+
+                    <table id="TablaProducto">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+                                <th>Ventas</th>
+                                <th>Stock</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                        </tbody>
+                    </table>
+
+                </div>
+            </section>
+            <section>
+                <h2>Pedidos recientes</h2>
+                <p>Últimos movimientos de tu tienda</p>
+                <ul id="pedidos"></ul>
+            </section>
+            <section>
+                <div class="titulo">
+                    <h2>Administradores</h2><button data-abrir="invitacion">+ Invitar</button>
+                </div>
+                <p>Controla quién entra y qué puede gestionar.</p>
+                <ul id="equipo"></ul>
+            </section>
         </div>
         <output id="aviso" role="status"></output>
         <dialog id="producto" aria-labelledby="titulo-producto">
-            <form><h2 id="titulo-producto">Agregar producto</h2>
-                <label>Nombre<input name="nombre" required maxlength="60"></label>
-                <label>Categoría<input name="categoria" required maxlength="40"></label>
-                <label>Stock inicial<input type="number" name="stock" required min="0" max="99999" step="1"></label>
-                <div class="controles"><button type="button" data-cerrar>Cancelar</button><button>Guardar producto</button></div>
+            <button type="button" data-cerrar>X</button>
+            <form id="guardarProducto">
+                <h2 id="titulo-producto">Agregar producto</h2>
+                <label>Nombre<input id="nombreProducto" name="nombre" type="text" required maxlength="60"></label>
+                <label>Categoría<input id="categoriaProducto" name="categoria" type="number" required
+                        maxlength="40"></label>
+                <label>Stock inicial<input id="ProductoStock" type="number" name="stock" required min="0" max="99999"
+                        step="1"></label>
+                <label>Precio<input id="ProductoPrecio" name="precio" type="number" required maxlength="40"></label>
+                <label>Imagen</label>
+                <input type="file" id="ProductoImagen" accept="image/*">
+                <div class="controles">
+                    <button type="button" data-cerrar>Cancelar</button>
+                    <button type="submit">Guardar producto</button>
+                </div>
             </form>
         </dialog>
         <dialog id="invitacion" aria-labelledby="titulo-invitar">
-            <form><h2 id="titulo-invitar">Invitar administrador</h2><p>La invitación de prueba se guarda en este navegador.</p>
+            <form>
+                <h2 id="titulo-invitar">Invitar administrador</h2>
+                <p>La invitación de prueba se guarda en este navegador.</p>
                 <label>Nombre<input name="nombre" required maxlength="60"></label>
                 <label>Correo electrónico<input type="email" name="correo" required maxlength="200"></label>
-                <label>Rol<select name="rol"><option>Operaciones</option><option>Catálogo</option></select></label>
-                <div class="controles"><button type="button" data-cerrar>Cancelar</button><button>Registrar invitación</button></div>
+                <label>Rol<select name="rol">
+                        <option>Operaciones</option>
+                        <option>Catálogo</option>
+                    </select></label>
+                <div class="controles"><button type="button" data-cerrar>Cancelar</button><button>Registrar
+                        invitación</button></div>
             </form>
         </dialog>
     </main>
@@ -136,4 +218,5 @@
         </div>
     </footer>
 </body>
+
 </html>

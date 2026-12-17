@@ -283,3 +283,7 @@ footer {
 .menu-usuario-opciones a:hover {
     background-color: var(--champagne);
 }
+
+#producto{
+    width: 500px;
+}
