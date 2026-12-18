@@ -1,103 +1,136 @@
+<div align="center">
 
-Developers:
+# 🛍️ BIP BIP PAPEL
 
-1. Daniel Miranda Ayala
-2. Iris Carina Lora Rivera
-3. Héctor Adrian Sánchez Arroyo
-4. Teresa Erandi Mejía Pascual
-5. Ruben Misael Olguin Vivian
-6. Paula Cecilia Velazquez Ortiz 
-7. Axel Yahir García Rodríguez
+### FRONTEND · HTML · CSS · JAVASCRIPT
 
+*Grandes ideas comienzan en papel.*
 
-Repositorio relacionado
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 
-    Backend (Java / Spring Boot / MySQL):
-    https://github.com/DanielMirandaAyalaDev/BipBipPapel_Backend.git
+![Tabler Icons](https://img.shields.io/badge/Tabler_Icons-3.19.0-206BC4?style=flat-square&logo=tablericons&logoColor=white)
+![Google Fonts](https://img.shields.io/badge/Google_Fonts-Inter_%7C_Playfair_Display-4285F4?style=flat-square&logo=googlefonts&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
 
-✨ Funcionalidades
-Tienda
+---
 
-    Página de inicio responsiva (index.html) con hero, beneficios y productos destacados.
+**Diseño responsivo · Consumo de API REST · Carrito con localStorage · Panel de administración**
 
-    Catálogo dinámico cargado desde la API (/findAllProductos).
+[Descripción](#-sobre-el-proyecto) •
+[Estructura](#-estructura-del-proyecto) •
+[Funcionalidades](#-funcionalidades) •
+[Instalación](#-instalación-y-configuración) •
+[Integración](#-integración-con-el-backend)
 
-    Tarjetas de producto con acciones de "Personalizar" y agregar al carrito.
+</div>
 
-    Sección de regalos / personalización (html/regalo.html).
+---
 
-    Páginas de Nosotros y Contacto.
+## 📖 Sobre el proyecto
 
-Carrito de compras
+**Bip Bip Papel** es una aplicación de comercio electrónico especializada en productos de papelería, regalos y artículos personalizables.
 
-    Persistencia en localStorage bajo la clave bbp.carrito.v1.
+Este repositorio contiene el **frontend** desarrollado con HTML5, CSS3 y JavaScript vanilla. La interfaz consume una API REST construida en Java Spring Boot y MySQL, encargada de gestionar productos, usuarios, pedidos y mensajes de contacto.
 
-    Controles de cantidad (1–99), eliminar producto y subtotal en tiempo real.
+El proyecto forma parte del programa **Java Full Stack Developer Jr. de Generation México**, integrando conocimientos de desarrollo web, bases de datos, control de versiones y despliegue de aplicaciones.
 
-    Cupón de descuento: BBP10 → 10 % de descuento.
+> El propósito del proyecto es construir una aplicación funcional mediante la integración de las diferentes tecnologías que conforman un entorno Full Stack.
 
-    Envío fijo: $50 MXN.
+## 🧰 Stack tecnológico
 
-    Validación de compra mínima: $500 MXN antes de pagar.
+| Tecnología | Responsabilidad |
+| :--- | :--- |
+| HTML5 | Estructura semántica de las páginas |
+| CSS3 | Estilos, variables, Grid, Flexbox y diseño responsivo |
+| JavaScript (ES6+) | Lógica de interfaz, `fetch`, `localStorage`, DOM |
+| Tabler Icons | Iconografía vía CDN |
+| Google Fonts | Tipografías `Inter` y `Playfair Display` |
+| Git y GitHub | Control de versiones y colaboración |
+| Spring Boot | Backend y servidor de recursos estáticos |
+| MySQL | Base de datos relacional |
 
-    Resumen del carrito responsivo.
+### Recursos externos
 
-Usuarios y formularios
+```html
+<!-- Iconos -->
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 
-    Inicio de sesión (html/login.html) con mostrar/ocultar contraseña.
+<!-- Tipografías -->
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@400;500&display=swap');
 
-    Registro (html/registro.html) con validaciones:
+🏗 Arquitectura del sistema
 
-        Nombre: solo letras y espacios.
+El frontend se organiza en capas simples que separan la presentación, los estilos, la lógica de interfaz y la comunicación con la API.
+HTML
 
-        Correo: debe contener @ y dominio.
+Cada página representa una vista del sistema:
 
-        Teléfono: solo dígitos, máximo 10 dígitos.
+    index.html — inicio.
 
-        Contraseña: máximo 15 caracteres.
+    html/productos.html — catálogo.
 
-    Recuperación de contraseña (html/recuperarPassword.html).
+    html/carrito.html — carrito.
 
-    Formulario de contacto (html/contacto.html).
+    html/compra.html — checkout.
 
-    Alertas UI con marcado estilo Bootstrap.
+    html/regalo.html — regalos y personalización.
 
-Panel de administración (html/Administrador.html)
+    html/acercade.html — información de la marca.
 
-    Métricas semanales de ventas y gráfica de ingresos diarios.
+    html/contacto.html — formulario de contacto.
 
-    Tabla de pedidos con etiquetas de estado.
+    html/login.html, html/registro.html, html/recuperarPassword.html — flujos de usuario.
 
-    Indicadores de stock bajo.
+    html/Administrador.html — panel de administración.
 
-    Exportación de ventas semanales a CSV (BBP-ventas-YYYY-MM-DD.csv).
+CSS
 
-    Modal para invitar miembros del equipo (demo, almacenado en localStorage).
+Los estilos se organizan en:
 
-    Formulario para crear un nuevo producto mediante POST /findAllProductos.
+    styles.css — estilos globales, variables de color, header, nav y footer.
 
-🛠️ Tecnologías
-Frontend (este repositorio)
+    css/inicio.css — estilos específicos de la página de inicio.
 
-    HTML5, CSS3 (variables CSS, Grid, Flexbox, diseño responsivo)
+    css/*.css — estilos por vista (productos, carrito, login, admin, etc.).
 
-    JavaScript vanilla (ES6+) — fetch, localStorage, APIs del DOM
+JavaScript
 
-    Tabler Icons vía CDN
+La lógica se separa por responsabilidad:
 
-    Google Fonts: Inter, Playfair Display
+    api.js — configuración de la URL base y funciones fetch.
 
-Backend (repositorio separado)
+    app.js — renderizado de productos y formulario de administración.
 
-    Java 17
+    js/carrito.js — lógica del carrito y cupones.
 
-    Spring Boot 4.2.0 (spring-boot-starter-web, spring-boot-starter-data-jpa, spring-boot-starter-validation)
+    js/loginScript.js, js/formularioRegistro.js, js/recuperarPassword.js — validaciones de formularios.
 
-    MySQL (mysql-connector-j)
+    js/administrador.js — métricas, gráficas, pedidos y exportación CSV.
 
-    Gradle (wrapper incluido)
+    js/alertas.js — mensajes de UI.
 
-📂 Estructura del proyecto (Frontend)
+    js/regalo.js, js/sesion.js, js/formularioContacto.js — funcionalidades específicas.
+
+Variables de diseño
+
+El tema visual se define mediante variables CSS en styles.css:
+css
+
+:root {
+    --verde-bosque: #183D30;
+    --champagne: #E8D8C3;
+    --marfil: #F7F3EB;
+    --dorado-suave: #C5A477;
+    --verde-salvia: #A5B09A;
+    --beige-arena: #D8C5AC;
+    --carbon: #292B27;
+    --margen-lateral: 8%;
+}
+
+📂 Estructura del proyecto
 text
 
 BipBipPapel/
@@ -146,182 +179,373 @@ BipBipPapel/
 ├── styles.css
 └── README.md
 
-🚀 Primeros pasos
-1. Requisitos previos
+⚡ Funcionalidades
+01 · Página de inicio
 
-    Java 17 (JDK)
+    Hero con mensaje de marca y llamada a la acción.
 
-    MySQL 8+ ejecutándose localmente
+    Sección de beneficios (envíos, compra segura, productos originales, empaque sustentable).
 
-    Un servidor estático local para el frontend (Live Server, python -m http.server o npx serve)
+    Productos destacados.
 
-    Git
+    Navegación principal y menú de usuario.
 
-2. Clonar ambos repositorios
+02 · Catálogo de productos
+
+    Renderizado dinámico de productos mediante fetch a /findAllProductos.
+
+    Tarjetas con imagen, nombre y precio.
+
+    Acciones de personalización y agregar al carrito.
+
+03 · Carrito de compras
+
+    Persistencia en localStorage bajo bbp.carrito.v1.
+
+    Control de cantidades (1–99).
+
+    Eliminación de productos.
+
+    Subtotal, envío fijo de $50 MXN y total.
+
+    Cupón BBP10 con 10 % de descuento.
+
+    Validación de compra mínima de $500 MXN.
+
+04 · Personalización y regalos
+
+    Sección dedicada a cajas de regalo.
+
+    Opciones de personalización de productos.
+
+    Integración visual con el catálogo.
+
+05 · Usuarios y formularios
+
+    Inicio de sesión con mostrar/ocultar contraseña.
+
+    Registro con validaciones de nombre, correo, teléfono y contraseña.
+
+    Recuperación de contraseña.
+
+    Formulario de contacto.
+
+    Alertas UI con marcado estilo Bootstrap.
+
+06 · Panel de administración
+
+    Métricas semanales de ventas.
+
+    Gráfica de ingresos diarios.
+
+    Tabla de pedidos con estados.
+
+    Indicadores de stock bajo.
+
+    Exportación CSV de ventas semanales.
+
+    Modal de invitación de equipo (demo en localStorage).
+
+    Formulario para crear productos vía POST /findAllProductos.
+
+    El panel de administración utiliza datos demo en administrador.js y localStorage (bbp.panel.demo.v1). La integración completa con la API puede ampliarse según los endpoints disponibles.
+
+07 · Comunicación frontend-backend
+
+    Centralización de rutas en api.js.
+
+    Peticiones HTTP con fetch().
+
+    Intercambio de información en JSON.
+
+    Actualización dinámica del DOM.
+
+08 · Diseño responsivo
+
+    Breakpoints para tablet (max-width: 900px) y móvil (max-width: 600px).
+
+    Grid y Flexbox para adaptar hero, beneficios, productos y footer.
+
+    Menú de navegación adaptativo.
+
+🔌 API REST
+
+La comunicación con el backend se realiza mediante solicitudes HTTP y respuestas JSON.
+URL base
+
+Depende de cómo se ejecute el proyecto:
+javascript
+
+// Si el frontend y el backend se sirven desde el mismo origen
+const API_URL = "/bipbippapel/v1";
+
+// Si el frontend se sirve por separado (Live Server, etc.)
+const API_URL = "http://localhost:8080/bipbippapel/v1";
+
+Endpoints consumidos
+Método	Endpoint	Uso en el frontend
+GET	/findAllProductos	Catálogo y productos destacados
+POST	/findAllProductos	Alta de producto desde admin
+GET	/findAllOrderDetails	Detalles de pedido (si se integra)
+POST	/findAllOrderDetails	Creación de detalle de pedido
+PUT	/findAllOrderDetails/{id}	Actualización de detalle
+DELETE	/findAllOrderDetails/{id}	Eliminación de detalle
+
+    Los endpoints de usuarios, categorías, pedidos y mensajes de contacto están disponibles en el backend; su consumo desde el frontend puede agregarse según se requiera.
+
+Ejemplo de consumo
+javascript
+
+const API_URL = "/bipbippapel/v1";
+
+async function obtenerProductos() {
+    const respuesta = await fetch(`${API_URL}/findAllProductos`);
+
+    if (!respuesta.ok) {
+        throw new Error("Error al consultar productos");
+    }
+
+    return await respuesta.json();
+}
+
+Ciclo de una solicitud
+🔗 Integración con el backend
+
+El backend puede servir el frontend como recursos estáticos dentro de Spring Boot, lo que permite ejecutar todo desde un solo origen.
+Estructura de distribución integrada
+text
+
+BipBipPapel_Backend/
+│
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com/example/bipbippapelBackend/
+│   │   └── resources/
+│   │       ├── static/
+│   │       │   ├── assets/
+│   │       │   ├── css/
+│   │       │   ├── html/
+│   │       │   ├── js/
+│   │       │   ├── api.js
+│   │       │   ├── app.js
+│   │       │   └── index.html
+│   │       └── application.properties
+└── ...
+
+Ventajas
+
+    Una sola aplicación ejecutable.
+
+    Un mismo origen para interfaz y API.
+
+    Menor dependencia de servidores estáticos externos.
+
+    Simplificación del despliegue.
+
+    Uso de rutas relativas.
+
+CORS
+
+Cuando el frontend y el backend se ejecutan desde orígenes diferentes:
+text
+
+Frontend: http://localhost:5500
+Backend:  http://localhost:8080
+
+el navegador aplica restricciones CORS. El backend debe autorizar el origen del frontend.
+
+Al servir ambos desde Spring Boot (http://localhost:8080), las solicitudes relativas a la API no requieren configuración CORS adicional.
+🚀 Instalación y configuración
+Requisitos previos
+
+https://img.shields.io/badge/Navegador-Moderno-4285F4?style=flat-square&logo=googlechrome&logoColor=white
+https://img.shields.io/badge/Backend-En_ejecuci%C3%B3n-6DB33F?style=flat-square&logo=springboot&logoColor=white
+https://img.shields.io/badge/MySQL-8+-4479A1?style=flat-square&logo=mysql&logoColor=white
+https://img.shields.io/badge/Git-Requerido-F05032?style=flat-square&logo=git&logoColor=white
+1. Clonar el repositorio
 bash
 
 git clone https://github.com/DanielMirandaAyalaDev/BipBipPapel.git
-git clone https://github.com/DanielMirandaAyalaDev/BipBipPapel_Backend.git
+cd BipBipPapel
 
-3. Configurar la base de datos (MySQL)
+2. Ejecutar el backend
 
-Crea la base de datos y las tablas usando el script SQL del repositorio backend. El esquema incluye:
-
-    usuario
-
-    mensaje_contacto
-
-    categoria
-
-    productos
-
-    pedido
-
-    detalle_pedido
-
-Ejecuta el script en MySQL Workbench o por consola:
-bash
-
-mysql -u root -p < database/bipbippapel.sql
-
-    ⚠️ Correcciones importantes antes de ejecutar el script de datos de prueba:
-    El script proporcionado tiene dos errores en los nombres de tabla que causarán fallos:
-
-        INSERT INTO usuarios ... debe ser INSERT INTO usuario ... (la tabla está en singular).
-
-        INSERT INTO mensajes_contacto ... debe ser INSERT INTO mensaje_contacto ....
-
-    Asegúrate también de que el usuario y contraseña de MySQL en application.properties del backend coincidan con tu configuración local.
-
-4. Configurar y ejecutar el backend
-
-En BipBipPapel_Backend/src/main/resources/application.properties, configura tus credenciales de MySQL y el puerto, por ejemplo:
-properties
-
-spring.datasource.url=jdbc:mysql://localhost:3306/bipbippapel
-spring.datasource.username=root
-spring.datasource.password=tu_contrasena
-spring.jpa.hibernate.ddl-auto=update
-server.port=8080
-
-Ejecuta el backend con el wrapper de Gradle:
-bash
-
-cd BipBipPapel_Backend
-./gradlew bootRun
-# En Windows:
-gradlew.bat bootRun
-
-La API estará disponible en:
+El backend debe estar disponible en:
 text
 
 http://localhost:8080/bipbippapel/v1
 
-Ejemplos de endpoints del backend
-Método	Endpoint	Descripción
-GET	/bipbippapel/v1/findAllProductos	Listar todos los productos
-POST	/bipbippapel/v1/findAllProductos	Crear un producto
-GET	/bipbippapel/v1/findAllOrderDetails	Listar todos los detalles de pedido
-GET	/bipbippapel/v1/findAllOrderDetails/{id}	Obtener detalle de pedido por ID
-POST	/bipbippapel/v1/findAllOrderDetails	Crear detalle de pedido
-PUT	/bipbippapel/v1/findAllOrderDetails/{id}	Actualizar detalle de pedido
-DELETE	/bipbippapel/v1/findAllOrderDetails/{id}	Eliminar detalle de pedido
+Consulta el repositorio del backend para la configuración de MySQL y las variables de entorno:
 
-    La ruta findAllProductos proviene del frontend actual (api.js); los demás controladores siguen el patrón de ruta base /bipbippapel/v1/....
+    BipBipPapel_Backend
 
-5. Habilitar CORS en el backend (obligatorio)
+3. Servir el frontend
+Opción A · Integrado en Spring Boot (recomendado)
 
-El frontend y el backend se ejecutan en orígenes distintos (por ejemplo, http://localhost:5500 vs http://localhost:8080). El backend aún no tiene CORS configurado, por lo que el navegador bloqueará las peticiones a la API.
+Copia el contenido del frontend dentro de:
+text
 
-Agrega una clase de configuración en el backend, por ejemplo:
+src/main/resources/static/
 
-src/main/java/com/example/bipbippapelBackend/config/CorsConfig.java
-java
-
-package com.example.bipbippapelBackend.config;
-
-import org.springframework.context.annotation.Configuration;
-import org.springframework.web.servlet.config.annotation.CorsRegistry;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
-
-@Configuration
-public class CorsConfig implements WebMvcConfigurer {
-
-    @Override
-    public void addCorsMappings(CorsRegistry registry) {
-        registry.addMapping("/bipbippapel/v1/**")
-                .allowedOrigins(
-                        "http://localhost:5500",
-                        "http://127.0.0.1:5500",
-                        "http://localhost:3000"
-                )
-                .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
-                .allowedHeaders("*")
-                .allowCredentials(true);
-    }
-}
-
-Ajusta allowedOrigins según la URL desde donde sirvas el frontend.
-6. Ejecutar el frontend
-
-Desde la carpeta BipBipPapel:
+Inicia el backend:
 bash
 
-# Opción A: Python
+./gradlew bootRun
+
+Abre:
+text
+
+http://localhost:8080
+
+Opción B · Servidor estático local
+bash
+
+# Python
 python -m http.server 5500
 
-# Opción B: Node
+# Node
 npx serve -l 5500
 
-O usa la extensión Live Server de VS Code (normalmente puerto 5500).
+O usa la extensión Live Server de VS Code.
 
 Abre:
 text
 
 http://localhost:5500/index.html
 
-7. Configuración de la API
+    En este caso, el backend debe permitir el origen http://localhost:5500 mediante CORS.
 
-La URL base del frontend está definida en api.js:
+4. Configurar la URL de la API
+
+En api.js:
 javascript
 
+// Mismo origen (Spring Boot sirviendo static)
+const API_URL = "/bipbippapel/v1";
+
+// Origen separado
 const API_URL = "http://localhost:8080/bipbippapel/v1";
 
-Actualízala si tu backend se ejecuta en otro host o puerto.
 🧭 Uso
 Página	Ruta	Descripción
-Inicio	index.html	Página principal, hero, beneficios, productos destacados
-Tienda	html/productos.html	Catálogo completo de productos
-Carrito	html/carrito.html	Carrito, cupón BBP10, validación de compra mínima
-Compra	html/compra.html	Página de checkout
-Regalos	html/regalo.html	Cajas de regalo / personalización
+Inicio	index.html	Hero, beneficios y productos destacados
+Tienda	html/productos.html	Catálogo completo
+Carrito	html/carrito.html	Carrito, cupón BBP10, compra mínima
+Compra	html/compra.html	Checkout
+Regalos	html/regalo.html	Cajas de regalo y personalización
 Nosotros	html/acercade.html	Información de la marca
 Contacto	html/contacto.html	Formulario de contacto
 Login	html/login.html	Inicio de sesión
 Registro	html/registro.html	Registro de usuario
-Recuperar contraseña	html/recuperarPassword.html	Recuperación de contraseña
-Admin	html/Administrador.html	Panel de administración
+Recuperar contraseña	html/recuperarPassword.html	Recuperación
+Administrador	html/Administrador.html	Panel de administración
+🧪 Pruebas y diagnóstico
+Pruebas manuales del frontend
+
+    □
+
+    La página de inicio carga hero, beneficios y productos destacados.
+    □
+
+    El catálogo muestra productos desde la API.
+    □
+
+    Agregar productos al carrito actualiza el contador y el resumen.
+    □
+
+    Cambiar cantidades recalcula subtotal y total.
+    □
+
+    El cupón BBP10 aplica 10 % de descuento.
+    □
+
+    La compra mínima de $500 MXN se valida antes de continuar.
+    □
+
+    El carrito persiste al recargar la página.
+    □
+
+    Login, registro y recuperación muestran alertas correctamente.
+    □
+
+    El formulario de contacto valida campos.
+    □
+
+    El panel de administración muestra métricas y exporta CSV.
+    □
+
+    El diseño responde en tablet y móvil.
+
+Diagnóstico de errores
+Problema	Elemento que debe verificarse
+Productos no cargan	Backend activo y URL en api.js
+Error CORS	Origen del frontend permitido en el backend
+Carrito vacío tras recargar	localStorage disponible
+Formularios no validan	Consola del navegador
+Imágenes rotas	Rutas en assets/img/
+Panel admin sin datos	Datos demo en administrador.js
+Estilos no aplican	Ruta de styles.css y css/*.css
+404 en páginas	Estructura de carpetas html/
+🛡 Decisiones técnicas y alcance
+Sin framework
+
+El frontend utiliza HTML, CSS y JavaScript vanilla. Esta decisión simplifica la integración con Spring Boot y permite comprender el flujo completo de una aplicación web sin capas adicionales.
+Carrito en localStorage
+
+La persistencia del carrito pertenece al frontend y no al backend. Esto permite probar la lógica de compra sin depender de la base de datos.
+Panel de administración con datos demo
+
+El panel utiliza datos de ejemplo en administrador.js y localStorage (bbp.panel.demo.v1). La integración completa con la API puede ampliarse según los endpoints disponibles.
+Sin autenticación segura
+
+La diferenciación visual entre usuarios y administradores no sustituye la autenticación ni la autorización verificadas por el servidor. El sistema representa una implementación académica.
+Evolución del proyecto
+Área	Mejora propuesta
+Seguridad	Autenticación y autorización con Spring Security
+Transferencia de datos	DTOs en el backend
+Carrito	Persistencia en backend
+Panel admin	Consumo real de la API
+Pruebas	Automatización con Jest / Playwright
+Accesibilidad	Revisión ARIA y navegación por teclado
+Rendimiento	Optimización de imágenes y carga diferida
 📸 Capturas de pantalla
 Inicio
-https://assets/img/readme/tienda.jpeg
+
+https://assets/img/inicio/BannerInicio.png
 Carrito
-https://assets/img/readme/carrito.jpeg
-🧪 Notas de prueba
 
-    La lógica del carrito se puede probar sin backend: agrega productos, cambia cantidades, aplica BBP10 y verifica la compra mínima de $500 MXN.
+(Agrega aquí la ruta de tu captura del carrito, por ejemplo assets/img/carrito/carrito.png)
+🔗 Repositorio relacionado
 
-    El catálogo de productos y la creación de productos en admin requieren el backend y MySQL en ejecución.
+https://img.shields.io/badge/Bip_Bip_Papel-Backend-181717?style=for-the-badge&logo=github
 
-    Las gráficas y pedidos del panel de administración actualmente usan datos demo en administrador.js y localStorage (bbp.panel.demo.v1), no datos en vivo de la API.
+El repositorio backend contiene la API REST, la persistencia en MySQL y la configuración de despliegue.
+👥 Equipo de desarrollo
+<div align="center">
+Generation México
 
-👥 Autores 
+Java Full Stack Developer Jr. · 2026
+</div>
+Integrante
+Daniel Miranda Ayala
+Iris Carina Lora Rivera
+Héctor Adrian Sánchez Arroyo
+Teresa Erandi Mejía Pascual
+Ruben Misael Olguin Vivian
+Paula Cecilia Velazquez Ortiz
+Axel Yahir García Rodríguez
+<div align="center">
+BIP BIP PAPEL
 
-1. Daniel Miranda Ayala
-2. Iris Carina Lora Rivera
-3. Héctor Adrian Sánchez Arroyo
-4. Teresa Erandi Mejía Pascual
-5. Ruben Misael Olguin Vivian
-6. Paula Cecilia Velazquez Ortiz 
-7. Axel Yahir García Rodríguez
+Diseñamos, desarrollamos, integramos y desplegamos.
 
-Hecho con cariño para inspirar grandes ideas. ✨
+De la creatividad al código.
+
+https://img.shields.io/badge/Powered_by-HTML5-E34F26?style=flat-square&logo=html5&logoColor=white
+https://img.shields.io/badge/Styled_with-CSS3-1572B6?style=flat-square&logo=css3&logoColor=white
+https://img.shields.io/badge/Built_with-JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black
+https://img.shields.io/badge/Generation-M%C3%A9xico-1565C0?style=flat-square
+
+Hecho con cariño para inspirarnos en el siguiente proceso de empleabilidad.
+</div>
