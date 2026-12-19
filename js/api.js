@@ -156,7 +156,7 @@ async function sesionActual() {
 async function cerrarSesion() {
     await solicitar(API_URL + '/usuarios/sesion', {method: 'DELETE'});
     sessionStorage.removeItem('bbp.registro');
-    window.location.replace('login.html');
+    window.location.replace(document.querySelector('a[href$="login.html"]')?.href || 'login.html');
 }
 
 async function obtenerUsuarios() {

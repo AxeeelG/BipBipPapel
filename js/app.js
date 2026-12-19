@@ -37,7 +37,7 @@ async function mostrarProductos() {
                         $${producto.precio} MXN
                     </span>
 
-                    <button type="button" class="btn-carrito" data-id="${producto.id_producto}">
+                    <button type="button" class="btn-carrito" aria-label="Agregar al carrito" data-id="${producto.id_producto}">
                          <i class="ti ti-shopping-cart"></i>
                     </button>
 

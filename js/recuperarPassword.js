@@ -59,7 +59,7 @@ formulario.addEventListener("submit", async function(evento) {
 
         // 6. Enviar información al backend
         const respuesta = await fetch(
-            "http://localhost:8080/api/auth/recuperar-password",
+            "/api/auth/recuperar-password",
             {
                 method: "POST",
 

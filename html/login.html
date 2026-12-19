@@ -9,12 +9,13 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
     <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="../css/login.css">
+    <script src="../js/sesion.js" defer></script>
 </head>
 <body>
     <header>Envíos a todo México &nbsp;|&nbsp; Compra mínima de $500 MXN</header>
 
     <nav>
-        <a href="#" id="logo_name">
+        <a href="../index.html" id="logo_name">
             <img src="../assets/img/logotipos/logo_transparente.png" alt="Logo Bip Bip Papel" width="100">
         </a>
 
@@ -35,8 +36,7 @@
                 </summary>
             
                 <div class="menu-usuario-opciones">
-                    <a href="../html/login.html"><i class="ti ti-login"></i> Iniciar sesión</a>
-                    <a href="Administrador.html"><i class="ti ti-settings"></i> Vista de administrador</a>
+                    <a href="login.html"><i class="ti ti-login"></i> Iniciar sesión</a>
                 </div>
             </details>
             <a href="carrito.html" aria-label="Tu carrito">
@@ -48,15 +48,16 @@
     <main>
         <section class="login">
             <h1>Empieza ahora!</h1>
-            <p class="saludo">Hola, Bienvenido de nuevo.</p>
+            <p class="saludo">Hola, Bienvenido A Bip Bip Papel.</p>
 
-            <!-- Botón de Google (solo visual por ahora) -->
+            <!-- Botón de Google (solo visual por ahora)
             <button type="button" class="btn-google">
                 <i class="ti ti-brand-google"></i> Iniciar sesión con Google
             </button>
 
-            <p class="separador">o inicia sesión con tu correo electrónico</p>
 
+            <p class="separador">o inicia sesión con tu correo electrónico</p>
+   -->
             <!-- Aquí loginscript.js pone las alertas -->
             <div id="contenedorAlertas"></div>
 
@@ -88,9 +89,9 @@
                     </div>
                 </div>
 
-                <!-- Acordarme / Olvidé mi contraseña -->
+                <!-- Recordar mi correo / Olvidé mi contraseña -->
                 <div class="opciones">
-                    <label><input type="checkbox" id="acordarme"> Acordarme</label>
+                    <label><input type="checkbox" id="acordarme"> Recordar mi correo</label>
                     <a href="recuperarPassword.html">¿Has olvidado tu contraseña?</a>
                 </div>
 

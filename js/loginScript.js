@@ -3,6 +3,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const formulario = document.querySelector("#formularioLogin");
 
+    const recordar = document.getElementById('acordarme');
+    try {
+        const correo = localStorage.getItem('bbp.correo');
+        if (correo) {
+            document.getElementById('IniciarSesion').value = correo;
+            recordar.checked = true;
+        }
+    } catch { /* El almacenamiento es opcional. */ }
+
     formulario.addEventListener("submit", function (e) {
 
         e.preventDefault();
@@ -73,6 +82,11 @@ document.addEventListener('DOMContentLoaded', function () {
         boton.disabled = true;
         try {
             const usuario = await iniciarSesion(email, password);
+            try {
+                if (recordar.checked) localStorage.setItem('bbp.correo', email);
+                else localStorage.removeItem('bbp.correo');
+                sessionStorage.setItem('bbp.registro', JSON.stringify({id: usuario.id_usuario, correo: email}));
+            } catch { /* La sesión del servidor sigue activa. */ }
             formulario.reset();
             mostrarAlerta("Inicio de sesión correcto.", "info");
             window.location.replace(usuario.administrador ? "Administrador.html" : "../index.html");

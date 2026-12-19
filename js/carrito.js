@@ -61,7 +61,7 @@ function calcularSubtotal() {
     let subtotal = 0;
 
     for (const producto of productos) {
-        subtotal += producto.precio * carrito.cantidades[producto.id];
+        subtotal += producto.precio * (carrito.cantidades[producto.id] ?? 0);
     }
 
     return subtotal;

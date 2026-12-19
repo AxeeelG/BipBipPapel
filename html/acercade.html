@@ -11,19 +11,21 @@
     <link rel="stylesheet" href="../css/acercade.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/sesion.js" defer></script>
 </head>
 <body>
     <header>Envíos a todo México &nbsp;|&nbsp; Compra mínima de $500 MXN</header>
 
     <nav>
-        <a href="#" id="logo_name">
+        <a href="../index.html" id="logo_name">
             <img src="../assets/img/logotipos/logo_transparente.png" alt="Logo Bip Bip Papel" width="100">
         </a>
 
         <ul id="navegacion">
             <li><a href="../index.html">Inicio</a></li>
             <li><a href="productos.html">Tienda</a></li>
-            <li><a href="../html/acercade.html">Nosotros</a></li>
+            <li><a href="acercade.html">Nosotros</a></li>
             <li><a href="contacto.html">Contacto</a></li>
         </ul>
 
@@ -38,7 +40,6 @@
             
                 <div class="menu-usuario-opciones">
                     <a href="login.html"><i class="ti ti-login"></i> Iniciar sesión</a>
-                    <a href="Administrador.html"><i class="ti ti-settings"></i> Vista de administrador</a>
                 </div>
             </details>
             <a href="carrito.html" aria-label="Tu carrito">
@@ -103,22 +104,22 @@
             <div id="contenedorPerfiles" class="row justify-content-center g-4">
                 <div class="col-6 col-md-3">
                     <a class="tarjeta-perfil" href="https://www.linkedin.com/in/danielmirandaayala/" target="_blank">
-                        <img src="../assets/img/acercade/daniel.jpg" alt="Daniel Miranda Ayala">
+                        <img src="../assets/img/acercade/daniel.jpeg" alt="Daniel Miranda Ayala">
                         <p class="nombre">Daniel Miranda Ayala</p>
                         <p class="rol">Product Owner</p>
                     </a>
                 </div>
+
                 <div class="col-6 col-md-3">
-                    <a class="tarjeta-perfil" href="https://www.linkedin.com/in/teresa-erandi-mejía-pascual-80a5a1313"
-                        target="_blank">
-                        <img src="../assets/img/acercade/teresa.png" alt="Teresa Erandi Mejía Pascual">
-                        <p class="nombre">Teresa Erandi Mejía Pascual</p>
-                        <p class="rol">Team Developer</p>
+                    <a class="tarjeta-perfil" href="https://www.linkedin.com/in/misael-vivian" target="_blank">
+                        <img src="../assets/img/acercade/misael.jpeg" alt="Rubén Misael Olguín Vivian">
+                        <p class="nombre">Rubén Misael Olguín Vivian</p>
+                        <p class="rol">Líder Técnico</p>
                     </a>
                 </div>
                 <div class="col-6 col-md-3">
                     <a class="tarjeta-perfil" href="https://www.linkedin.com/in/hectorsanchezarroyo/" target="_blank">
-                        <img src="../assets/img/acercade/hector.jpg" alt="Héctor Adrián Sánchez Arroyo">
+                        <img src="../assets/img/acercade/hector.jpeg" alt="Héctor Adrián Sánchez Arroyo">
                         <p class="nombre">Héctor Adrián Sánchez Arroyo</p>
                         <p class="rol">Scrum Master</p>
                     </a>
@@ -126,14 +127,14 @@
                 <div class="col-6 col-md-3">
                     <a class="tarjeta-perfil" href="https://www.linkedin.com/in/paula-cecilia-velazquez-ortiz"
                         target="_blank">
-                        <img src="../assets/img/acercade/ceci.jpg" alt="Paola Cecilia Velázquez Ortiz">
+                        <img src="../assets/img/acercade/ceci.jpeg" alt="Paola Cecilia Velázquez Ortiz">
                         <p class="nombre">Paola Cecilia Velázquez Ortiz</p>
                         <p class="rol">Team Developer</p>
                     </a>
                 </div>
                 <div class="col-6 col-md-3">
                     <a class="tarjeta-perfil" href="https://www.linkedin.com/in/axeelgarcia/" target="_blank">
-                        <img src="../assets/img/acercade/axel.png" alt="Axeel Yahir García Rodríguez">
+                        <img src="../assets/img/acercade/axel.jpeg" alt="Axeel Yahir García Rodríguez">
                         <p class="nombre">Axeel Yahir García Rodríguez</p>
                         <p class="rol">Team Developer</p>
                     </a>
@@ -141,19 +142,21 @@
                 <div class="col-6 col-md-3">
                     <a class="tarjeta-perfil" href="https://www.linkedin.com/in/iris-carina-lora-rivera/"
                         target="_blank">
-                        <img src="../assets/img/acercade/iris.png" alt="Iris Carina Lora Rivera">
+                        <img src="../assets/img/acercade/iris.jpeg" alt="Iris Carina Lora Rivera">
                         <p class="nombre">Iris Carina Lora Rivera</p>
                         <p class="rol">Team Developer</p>
                     </a>
                 </div>
-                <div class="col-6 col-md-3">
-                    <a class="tarjeta-perfil" href="https://www.linkedin.com/in/misael-vivian" target="_blank">
-                        <img src="../assets/img/acercade/misael.jpg" alt="Rubén Misael Olguín Vivian">
-                        <p class="nombre">Rubén Misael Olguín Vivian</p>
-                        <p class="rol">Líder Técnico</p>
+
+                  <div class="col-6 col-md-3">
+                    <a class="tarjeta-perfil" href="https://www.linkedin.com/in/teresa-erandi-mejía-pascual-80a5a1313"
+                        target="_blank">
+                        <img src="../assets/img/acercade/teresa.jpeg" alt="Teresa Erandi Mejía Pascual">
+                        <p class="nombre">Teresa Erandi Mejía Pascual</p>
+                        <p class="rol">Team Developer</p>
                     </a>
                 </div>
-            </div>
+                        </div>
         </section>
 
         <!--Nuestros valores-->
@@ -263,9 +266,9 @@
         <div class="footer-columna">
             <h3>Acerca de</h3>
             <a href="#">Contactos</a>
-            <a href="../html/acercade.html">Sobre nosotros</a>
+            <a href="acercade.html">Sobre nosotros</a>
             <a href="#">FAQ</a>
-            <a href="../html/acercade.html">Nuestro equipo</a>
+            <a href="acercade.html">Nuestro equipo</a>
             <a href="#">Términos de servicio</a>
         </div>
 
