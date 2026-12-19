@@ -1,28 +1,4 @@
-// 1. Productos de ejemplo y configuración del carrito
-const productos = [
-    {
-        id: "cuaderno",
-        nombre: "Cuaderno Clásico",
-        detalle: "Tamaño A5 · Verde bosque",
-        precio: 120,
-        foto: "foto-1"
-    },
-    {
-        id: "plumas",
-        nombre: "Plumas Finas",
-        detalle: "Set de 3 plumas",
-        precio: 80,
-        foto: "foto-2"
-    },
-    {
-        id: "libreta",
-        nombre: "Libreta de Espiral",
-        detalle: "Tamaño A6 · Beige",
-        precio: 100,
-        foto: "foto-3"
-    }
-];
-
+let productos = [];
 const claveCarrito = "bbp.carrito.v1";
 const costoEnvio = 50;
 const compraMinima = 500;
@@ -52,7 +28,7 @@ function cargarCarrito() {
                     && cantidad >= 0
                     && cantidad <= 99;
 
-                cantidades[producto.id] = esValida ? cantidad : 0;
+                cantidades[producto.id] = esValida ? Math.min(cantidad, producto.stock) : 0;
             }
 
             return {
@@ -64,14 +40,13 @@ function cargarCarrito() {
         // Si el navegador bloquea el almacenamiento, se puede seguir en esta visita.
     }
 
-    // La primera vez se muestra una unidad de cada producto.
     return {
-        cantidades: { cuaderno: 1, plumas: 1, libreta: 1 },
+        cantidades: {},
         cupon: ""
     };
 }
 
-let carrito = cargarCarrito();
+let carrito;
 
 function guardarCarrito() {
     try {
@@ -98,7 +73,7 @@ function crearFila(producto, cantidad) {
     const fila = plantilla.content.firstElementChild.cloneNode(true);
 
     fila.dataset.id = producto.id;
-    fila.querySelector("img").className = producto.foto;
+    fila.querySelector("img").src = producto.foto;
     fila.querySelector(".identidad strong").textContent = producto.nombre;
     fila.querySelector(".identidad small").textContent = producto.detalle;
     fila.querySelector(".precio").textContent = moneda.format(producto.precio);
@@ -111,7 +86,7 @@ function crearFila(producto, cantidad) {
     const quitar = fila.querySelector('[data-accion="quitar"]');
 
     menos.disabled = cantidad === 1;
-    mas.disabled = cantidad === 99;
+    mas.disabled = cantidad >= producto.stock;
 
     menos.setAttribute("aria-label", "Restar una unidad de " + producto.nombre);
     mas.setAttribute("aria-label", "Sumar una unidad de " + producto.nombre);
@@ -157,6 +132,19 @@ function mostrarCarrito() {
     porId("mensaje-cupon").textContent = descuento > 0
         ? "Cupón BBP10 aplicado. Tienes 10 % de descuento en tus productos."
         : "";
+}
+
+async function iniciarCarrito() {
+    porId("pago").closest("a").addEventListener("click", evento => evento.preventDefault());
+    porId("pago").disabled = true;
+    try {
+        productos = await productosDelCarrito();
+    } catch {
+        porId("mensaje").textContent = "No se pudo cargar el carrito. Recarga la página.";
+        return;
+    }
+    carrito = cargarCarrito();
+    mostrarCarrito();
 }
 
 // 5. Escuchar los botones de sumar, restar y eliminar
@@ -205,6 +193,7 @@ porId("lista").addEventListener("click", function (evento) {
 porId("form-cupon").addEventListener("submit", function (evento) {
     evento.preventDefault();
 
+    if (!carrito) return;
     const codigo = porId("codigo").value.trim().toUpperCase();
 
     if (codigo !== codigoDescuento) {
@@ -232,6 +221,7 @@ porId("pago").addEventListener("click", function () {
 
 // Reflejar los cambios si el carrito también está abierto en otra pestaña.
 window.addEventListener("storage", function (evento) {
+    if (!carrito) return;
     if (evento.key === claveCarrito || evento.key === null) {
         carrito = cargarCarrito();
         porId("mensaje").textContent = "";
@@ -239,4 +229,4 @@ window.addEventListener("storage", function (evento) {
     }
 });
 
-mostrarCarrito();
+iniciarCarrito();
