@@ -9,7 +9,8 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
     <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="../css/administrador.css">
-    <script src="../js/administrador.js" defer></script> 
+    <script src="../js/api.js" defer></script>
+    <script src="../js/administrador.js" defer></script>
 </head>
 <body>
     <header>Envíos a todo México &nbsp;|&nbsp; Compra mínima de $500 MXN</header>
@@ -22,74 +23,90 @@
 
         <ul id="navegacion">
             <li><a href="../index.html">Inicio</a></li>
-            <li><a href="../html/productos.html">Tienda</a></li>
-            <li><a href="../html/acercade.html">Nosotros</a></li>
-            <li><a href="../html/contacto.html">Contacto</a></li>
+            <li><a href="productos.html">Tienda</a></li>
+            <li><a href="acercade.html">Nosotros</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
         </ul>
 
         <div id="dibujitos">
-            <a href="../html/regalo.html" aria-label="Regalos">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-gift"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 9a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1l0 -2" /><path d="M12 8l0 13" /><path d="M19 12v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7" /><path d="M7.5 8a2.5 2.5 0 0 1 0 -5a4.8 8 0 0 1 4.5 5a4.8 8 0 0 1 4.5 -5a2.5 2.5 0 0 1 0 5" /></svg>
-            </a>
-            <details class="menu-usuario">
-                <summary aria-label="Mi cuenta">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-user"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" /><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /></svg>
-                </summary>
-            
-                <div class="menu-usuario-opciones">
-                    <a href="../html/login.html"><i class="ti ti-login"></i> Iniciar sesión</a>
-                    <a href="../html/Administrador.html"><i class="ti ti-settings"></i> Vista de administrador</a>
-                </div>
-            </details>
-            <a href="../html/carrito.html" aria-label="Tu carrito">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-shopping-cart"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M17 17h-11v-14h-2" /><path d="M6 5l14 1l-1 7h-13" /></svg>
-            </a>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-search"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /><path d="M21 21l-6 -6" /></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-user"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" /><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-bell"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" /></svg>
         </div>
     </nav>
 
-    <main class="panel">
-        <div class="intro">
-            <div><h1>Vista del administrador</h1>
-                <p>Todo lo que necesitas para gestionar tu papelería.</p>
-                <small>Datos de ejemplo · Importes en MXN</small></div>
-            <div class="controles">
-                <select id="semana" aria-label="Semana del reporte">
-                    <option value="0">5–11 nov 2026</option>
-                    <option value="1">29 oct–4 nov 2026</option>
-                </select>
-                <button id="exportar">Exportar reporte</button>
+    <main class="panel" hidden>
+        <div class="barra-panel">
+            <a href="productos.html">← Volver a la tienda</a>
+            <div id="sesion"><span id="identidad"></span>
+                <button class="secundario" id="salir">Cerrar sesión</button>
             </div>
         </div>
-        <section class="metricas" id="metricas" aria-label="Resumen de la tienda"></section>
-        <div class="analisis">
-            <section><h2>Ventas de la semana</h2><p id="periodo"></p>
-                <ol id="grafica" aria-label="Ventas diarias en pesos"></ol></section>
-            <section><h2>Seguimiento de envíos</h2><p>Del pedido a su destino, sin perder detalle.</p>
-                <ul id="envios"></ul></section>
-        </div>
-        <div class="detalle">
-            <section><div class="titulo"><h2>Productos e inventario</h2><button data-abrir="producto">+ Agregar</button></div>
-                <p>Los más vendidos y su disponibilidad</p>
-                <div class="tabla"><table><thead><tr><th>Producto</th><th>Categoría</th><th>Ventas</th><th>Stock</th><th>Estado</th></tr></thead><tbody id="inventario"></tbody></table></div></section>
-            <section><h2>Pedidos recientes</h2><p>Últimos movimientos de tu tienda</p><ul id="pedidos"></ul></section>
-            <section><div class="titulo"><h2>Administradores</h2><button data-abrir="invitacion">+ Invitar</button></div>
-                <p>Controla quién entra y qué puede gestionar.</p><ul id="equipo"></ul></section>
+        <div class="intro">
+            <div><small class="etiqueta">Administración</small>
+                <h1>Resumen de inventario</h1>
+                <p id="periodo" role="status">Consultando existencias…</p>
+            </div>
+            <div class="controles">
+                <button id="actualizar" class="secundario">Actualizar</button>
+                <button data-abrir="producto" disabled>＋ Agregar producto</button>
+            </div>
         </div>
         <output id="aviso" role="status"></output>
+        <section class="metricas" id="metricas" aria-label="Resumen de inventario"></section>
+        <div class="detalle">
+            <section class="lista">
+                <div class="titulo"><h2>Productos</h2><button id="exportar" class="secundario" disabled>Descargar CSV</button></div>
+                <div class="filtros">
+                    <input type="search" id="buscar" aria-label="Buscar por nombre o ID" placeholder="Buscar por nombre o ID">
+                    <select id="filtro" aria-label="Filtrar por existencias">
+                        <option value="">Todos los estados</option>
+                        <option>Disponible</option><option>Stock bajo</option><option>Agotado</option>
+                    </select>
+                </div>
+                <div class="tabla"><table>
+                    <thead><tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Estado</th></tr></thead>
+                    <tbody id="inventario"></tbody>
+                </table></div>
+                <p id="resultados" role="status"></p>
+            </section>
+            <aside>
+                <section><h2>Por categoría</h2><p>Unidades disponibles</p><ul id="categorias"></ul></section>
+                <section id="acceso" hidden><h2>Administradores</h2>
+                    <form id="roles">
+                        <label class="ancho">Cuenta<select id="cuenta" required></select></label>
+                        <label class="ancho">Rol<select id="rol">
+                            <option value="CLIENTE">Cliente</option>
+                            <option value="ADMIN">Administrador</option>
+                        </select></label>
+                        <button class="ancho">Guardar rol</button>
+                        <output class="ancho" id="resultado-rol" role="status"></output>
+                    </form>
+                </section>
+            </aside>
+        </div>
         <dialog id="producto" aria-labelledby="titulo-producto">
-            <form><h2 id="titulo-producto">Agregar producto</h2>
-                <label>Nombre<input name="nombre" required maxlength="60"></label>
-                <label>Categoría<input name="categoria" required maxlength="40"></label>
+            <form id="alta-producto" autocomplete="off">
+                <div class="titulo ancho"><h2 id="titulo-producto">Agregar producto</h2>
+                    <button type="button" class="secundario" data-cerrar aria-label="Cerrar">×</button>
+                </div>
+                <label>Nombre<input name="nombre" required maxlength="50"></label>
+                <label>Categoría<select name="categoria" required></select></label>
+                <label class="ancho">Descripción<input name="descripcion_producto" required maxlength="100"></label>
+                <label>Precio (MXN)<input type="number" name="precio" required min="0.01" max="9999999999.99" step="0.01"></label>
                 <label>Stock inicial<input type="number" name="stock" required min="0" max="99999" step="1"></label>
-                <div class="controles"><button type="button" data-cerrar>Cancelar</button><button>Guardar producto</button></div>
-            </form>
-        </dialog>
-        <dialog id="invitacion" aria-labelledby="titulo-invitar">
-            <form><h2 id="titulo-invitar">Invitar administrador</h2><p>La invitación de prueba se guarda en este navegador.</p>
-                <label>Nombre<input name="nombre" required maxlength="60"></label>
-                <label>Correo electrónico<input type="email" name="correo" required maxlength="200"></label>
-                <label>Rol<select name="rol"><option>Operaciones</option><option>Catálogo</option></select></label>
-                <div class="controles"><button type="button" data-cerrar>Cancelar</button><button>Registrar invitación</button></div>
+                <label class="ancho">Imagen · URL o ruta de la tienda
+                    <input name="imagen" required maxlength="150" placeholder="../assets/img/producto.png">
+                </label>
+                <details class="ancho"><summary>Personalización opcional</summary>
+                    <label>Texto<input name="texto_personalizado" maxlength="100"></label>
+                    <label>Diseño<input name="diseno_personalizado" maxlength="150"></label>
+                    <label>Color<input name="color_personalizado" maxlength="50"></label>
+                    <label>Costo adicional (MXN)<input type="number" name="costo_personalizacion" min="0" max="9999999999.99" step="0.01" value="0"></label>
+                </details>
+                <p class="ancho alerta" id="error-producto" role="alert"></p>
+                <div class="controles ancho"><button type="button" class="secundario" data-cerrar>Cancelar</button>
+                    <button id="guardar">Guardar producto</button></div>
             </form>
         </dialog>
     </main>
@@ -115,9 +132,9 @@
         <div class="footer-columna">
             <h3>Acerca de</h3>
             <a href="#">Contactos</a>
-            <a href="../html/acercade.html">Sobre nosotros</a>
+            <a href="#">Sobre nosotros</a>
             <a href="#">FAQ</a>
-            <a href="../html/acercade.html">Nuestro equipo</a>
+            <a href="#">Nuestro equipo</a>
             <a href="#">Términos de servicio</a>
         </div>
 
