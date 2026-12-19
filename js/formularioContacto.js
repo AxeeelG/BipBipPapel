@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const formulario = document.querySelector("#formularioContacto");
 
 
-    formulario.addEventListener("submit", function (e) {
+    formulario.addEventListener("submit", async function (e) {
         //CReacion de variablels donde se obtienen los ids de los campos del formulario
         const inputMombre = document.querySelector('#inputNombre').value.trim();
         const inputCorreo = document.querySelector('#inputEmail').value.trim();
@@ -55,8 +55,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
         e.preventDefault();
 
-        mostrarAlerta("Formulario enviado con éxito", "info");
-        formulario.reset();
+        const boton = document.getElementById("btnformEnviarContacto");
+        boton.disabled = true;
+        try {
+            const enviado = await enviarContacto(inputMombre, inputCorreo, inputTelefono, inputMensaje);
+            if (!enviado) {
+                mostrarAlerta("Usa el correo con el que te registraste en esta pestaña.", "error");
+                return;
+            }
+            mostrarAlerta("Mensaje enviado con éxito.", "info");
+            formulario.reset();
+        } catch {
+            mostrarAlerta("No se pudo confirmar el envío.", "error");
+        } finally {
+            boton.disabled = false;
+        }
 
     });
 
