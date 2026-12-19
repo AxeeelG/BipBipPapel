@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         // Obtener los datos del formulario
         const email = document.querySelector("#IniciarSesion").value.trim();
-        const password = document.querySelector("#passwordLogin").value.trim();
+        const password = document.querySelector("#passwordLogin").value;
 
         // Llamar a la función de validación
         validarLogin(email, password);
@@ -43,10 +43,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
     // Función para validar el inicio de sesión
-    function validarLogin(email, password) {
+    async function validarLogin(email, password) {
 
         // Validar campos vacíos
-        if (email === "" || password === "") {
+        if (email === "" || password.trim() === "") {
 
             mostrarAlerta("Por favor, completa los campos del formulario.", "error");
             return;
@@ -69,18 +69,30 @@ document.addEventListener('DOMContentLoaded', function () {
 
         }
 
-        // Si las validaciones son correctas
-        mostrarAlerta("Inicio de sesión validado correctamente.", "info");
-
-        formulario.reset();
-
-        // Espera 1.5 segundos para que se vea la alerta y luego va al inicio
-        setTimeout(function () {
-            window.location.href = "../index.html";
-        }, 1500);
-
+        const boton = formulario.querySelector('[type="submit"]');
+        boton.disabled = true;
+        try {
+            const usuario = await iniciarSesion(email, password);
+            formulario.reset();
+            mostrarAlerta("Inicio de sesión correcto.", "info");
+            window.location.replace(usuario.administrador ? "Administrador.html" : "../index.html");
+        } catch (error) {
+            mostrarAlerta(error.message === "Error HTTP 401"
+                ? "Correo o contraseña incorrectos."
+                : "No se pudo iniciar sesión. Intenta nuevamente.", "error");
+            boton.disabled = false;
+        }
     }
 
+    // Una cuenta de cliente también puede salir desde esta página.
+    sesionActual().then(usuario => {
+        const boton = document.createElement("button");
+        boton.type = "button";
+        boton.className = "btn btn-outline-success";
+        boton.textContent = "Cerrar sesión de " + usuario.nombre;
+        boton.onclick = () => cerrarSesion().catch(() => mostrarAlerta("No se pudo cerrar la sesión.", "error"));
+        formulario.before(boton);
+    }).catch(() => { /* Sin sesión activa. */ });
 
     // Función para mostrar mensajes
     function mostrarAlerta(mensaje, tipo) {
