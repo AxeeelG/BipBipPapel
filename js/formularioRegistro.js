@@ -1,16 +1,17 @@
-// Seleccionar el formulario de registro
-const formulario = document.querySelector("form");
-
+const formulario = document.querySelector("#formularioRegistro");
 
 // Seleccionar los campos del formulario
 const nombre = document.getElementById("nombre");
 const email = document.getElementById("email");
-const contraseña = document.getElementById("contraseña");
+const contrasena = document.getElementById("contrasena");
+const telefono = document.getElementById("telefono");
 const terminos = document.getElementById("terminos");
 
 
 // Detectar cuando se envía el formulario
-formulario.addEventListener("submit", function(event) {
+formulario.addEventListener("submit", async function(event) {
+    validarRegistro(event);
+    if (event.defaultPrevented) return;
 
     // Evitar que la página se recargue
     event.preventDefault();
@@ -21,7 +22,7 @@ formulario.addEventListener("submit", function(event) {
     const contrasenaUsuario = contrasena.value;
     const aceptaTerminos = terminos.checked;
 
-        // Validar nombre
+    // Validar nombre
     if (nombreUsuario === "") {
         alert("Por favor, ingresa tu nombre.");
         return;
@@ -46,27 +47,23 @@ formulario.addEventListener("submit", function(event) {
     }
 
     // Crear un objeto con los datos del usuario
-    const usuario = {
-        nombre: nombreUsuario,
-        email: correoUsuario,
-        contrasena: contrasenaUsuario,
-        aceptaTerminos: aceptaTerminos
+    const datos = {
+        nombre_completo_usuario: nombreUsuario,
+        correo_usuario: correoUsuario,
+        contrasenia: contrasenaUsuario,
+        telefono_usuario: telefono.value.trim()
     };
 
-    // Convertir el objeto a una cadena JSON
-    const datosJSON = JSON.stringify(usuario);
-    // Mostrar el JSON en la consola
-    console.log("JSON generado correctamente:", datosJSON);
-
-    // Mostrar mensaje de registro exitoso
-    const mensajeRegistro = document.getElementById("mensajeRegistro");
-    mensajeRegistro.style.display = "block";
-
+    try {
+        const usuario = await crearUsuario(datos);
+        if (!usuario?.id_usuario) {
+            mostrarAlerta("No se pudo confirmar el registro.", "error");
+            return;
+        }
+        recordarRegistro(usuario);
+        mostrarAlerta("Formulario enviado con éxito", "info");
+        formulario.reset();
+    } catch {
+        mostrarAlerta("No se pudo confirmar el registro.", "error");
+    }
 });
-
-
-
-
-
-
-

@@ -3,12 +3,7 @@
 //  MENSAJES UI (ALERTAS)
 // ======================================
 
-// Función para mostrar mensajes en pantalla
-document.addEventListener('DOMContentLoaded', function () {
-    const formulario = document.querySelector("#formularioRegistro");
-
-
-    formulario.addEventListener("submit", function (e) {
+function validarRegistro(e) {
        const inputNombre = document.querySelector('#nombre').value.trim();
        const inputMail = document.querySelector('#email').value.trim();
        const inputTelefono = document.querySelector('#telefono').value.trim();
@@ -54,13 +49,8 @@ document.addEventListener('DOMContentLoaded', function () {
             mostrarAlerta("La contraseña debe de tener menos de 15 carácteres", "error");
             return;
         }
-        
-        e.preventDefault();
-        mostrarAlerta("Formulario enviado con éxito", "info");
-        formulario.reset();
-    });
+}
 
-    
 function mostrarAlerta(mensaje, tipo) {
 
     // 1. Obtener el contenedor de alertas
@@ -109,6 +99,3 @@ function mostrarAlerta(mensaje, tipo) {
     // 8. Mostrar la alerta en el HTML
    // contenedor.appendChild(alerta);
 }
-
-});
-
